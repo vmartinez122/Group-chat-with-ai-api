@@ -1,5 +1,4 @@
 import express from 'express';
-import path from 'path';
 import { list } from '../controllers/base.js';
 
 const router = express.Router();
@@ -8,10 +7,6 @@ const router = express.Router();
 router.get('/',function(req,res){
   res.render('index');
 });
-router.get('/list',list);
-
-router.get('/login',function(req,res){
-  res.render('login');
-});
+router.get('/list', list);
 
 export default router;

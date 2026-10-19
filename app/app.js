@@ -1,5 +1,6 @@
 import express from 'express';
 import baseRouter from './routes/base.js'; 
+import profileRouter from './routes/profile.js';
 
 //creamos una aplicación de tipo "express"
 var app = express();
@@ -12,6 +13,9 @@ app.set("view engine", "ejs");
 
 //Definimos el comportamiento de http://localhost/
 app.use('/',baseRouter);
+
+// Added profile page
+app.use('/profile', profileRouter);
 
 //Hacemos que nuestra aplciación escuche a traves del puerto 3000
 app.listen(3000, function () { 
