@@ -8,6 +8,8 @@ app.use(express.urlencoded({ extended: true }));
 //Acceso a la carpeta public directamente desde el navegador
 app.use(express.static('public'));
 
+app.set("view engine", "ejs");
+
 //Definimos el comportamiento de http://localhost/
 app.get('/', function (req, res) {
   res.send('Hello World!');
