@@ -14,6 +14,6 @@ app.set("view engine", "ejs");
 app.use('/',baseRouter);
 
 //Hacemos que nuestra aplciación escuche a traves del puerto 3000
-app.listen(3000, function () {
+app.listen(3000, function () { 
   console.log('Example app listening on port 3000!');
-});
+}); 
