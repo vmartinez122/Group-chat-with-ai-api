@@ -10,4 +10,8 @@ router.get('/',function(req,res){
 });
 router.get('/list',list);
 
+router.get('/login',function(req,res){
+  res.render('login');
+});
+
 export default router;
