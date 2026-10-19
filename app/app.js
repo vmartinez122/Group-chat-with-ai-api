@@ -11,13 +11,7 @@ app.use(express.static('public'));
 app.set("view engine", "ejs");
 
 //Definimos el comportamiento de http://localhost/
-app.get('/', function (req, res) {
-  res.send('Hello World!');
-});
-
-//Asociamos a http://localhost/base los comportamiento de las URLS, definidas en el archivo 'routes/base'
-app.use('/base',baseRouter);
-
+app.use('/',baseRouter);
 
 //Hacemos que nuestra aplciación escuche a traves del puerto 3000
 app.listen(3000, function () {
