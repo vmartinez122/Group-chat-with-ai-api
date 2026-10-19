@@ -6,7 +6,7 @@ const router = express.Router();
 
 //Analiza la ruta y el protocolo y reacciona en consecuencia
 router.get('/',function(req,res){
-  res.sendFile(path.resolve('views/index.html'));
+  res.render('index');
 });
 router.get('/list',list);
 
