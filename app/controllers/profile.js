@@ -1,4 +1,3 @@
-// Temporary data in memory. Later it will come from the database
 let user = {
     name: 'Username',
     status: 'Available'
