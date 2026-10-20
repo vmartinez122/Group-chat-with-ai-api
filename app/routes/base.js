@@ -20,7 +20,10 @@ router.get('/list', function(req, res){
   res.render('chat-list');
 });
 
-router.get('/chat', function(req, res){
+router.post('/chat', function (req, res) {
+  if(!req.body.name || !req.body.password){
+    return res.redirect('/login?error=Los campos son obligaorios');
+  };
   res.render('chat');
 });
 
