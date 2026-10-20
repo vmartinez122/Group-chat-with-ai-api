@@ -9,10 +9,10 @@
   },
   "dependencies": {
     "body-parser": "^1.18.3",
-    "express": "^4.17.1",
     "debug": "~2.6.9",
-    "mongoose": "^5.12.3",
-    "ejs":"7.0.1"
+    "ejs": "7.0.1",
+    "express": "^4.17.1",
+    "mongoose": "^8.24.5"
   },
   "devDependencies": {
     "nodemon": "^2.0.7"
