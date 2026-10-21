@@ -16,14 +16,27 @@ router.get('/register', function(req, res){
   res.render('register');
 });
 
-router.get('/list', function(req, res){
-  res.render('chat-list');
+router.post('/auth/login', function(req, res){
+  if(!req.body.name || !req.body.password){
+    return res.redirect('/login?error=All fields are mandatory.');
+  };
+  res.redirect('/list');
 });
 
-router.post('/chat', function (req, res) {
-  if(!req.body.name || !req.body.password){
-    return res.redirect('/login?error=Los campos son obligaorios');
-  };
+router.post('/auth/register', function(req, res){
+  if(!req.body.name || !req.body.email || !req.body.password || !req.body.passwordRepeat){
+    return res.redirect('/register?error=All fields are mandatory.');
+  }else if(req.body.password !== req.body.passwordRepeat){
+    return res.redirect('/register?error=Password does not match.');
+  }
+  res.redirect('/list');
+});
+
+router.get('/list', function (req,res){
+  return res.render('chat-list');
+});
+
+router.get('/chat', function (req, res) {
   res.render('chat');
 });
 

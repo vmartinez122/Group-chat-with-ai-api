@@ -4,19 +4,20 @@
 
     </head>
     <body>
-        <h1>Creat cuenta</h1>
-        <form method="post">
+        <h1>Create an account</h1>
+        <form method="post" action="/auth/register">
             <label for="name">Name:</label>
             <input name="name" id="name" ><br>
 
             <label for="email">Email:</label>
             <input type="email" name="email" id="email"><br>
 
-            <label for="password">Passowrd:</label>
+            <label for="password">Password:</label>
             <input type="password" name="password" id="password"><br>
             
-            <label for="passwordRepit">Repit Password:</label>
-            <input type="password" name="passwordRepit" id="passwordRepit">
+            <label for="passwordRepeat">Repeat Password:</label>
+            <input type="password" name="passwordRepeat" id="passwordRepeat"><br>
+            <input type="submit" name="enviar" id="enviar" value="Submit">
         </form>
     </body>
 </html>
