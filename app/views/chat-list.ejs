@@ -2,9 +2,25 @@
 <html>
   <head>
     <meta charset="utf-8">
-    <title>Chat</title>
+    <title>Chat List</title>
+    <%
+      //TEMPORARY
+      let chats =  [{ChanelID: 1, UserName: "Jose"}, {ChanelID: 2, UserName: "Pepe"}];
+    %>
   </head>
   <body>
     <h1>Lista de chats</h1>
+    <ul>
+    <%for (c of chats){ %>
+      <div>
+        <li>
+          <a href="chat?id=<%c.ChanelID%>">
+            <span><img alt="pfp"></span>
+            <span>Chat with <%=c.UserName%></span>
+          </a>
+        </li>
+      </div>
+    <%}%>
+    </ul>
   </body>
 </html>
