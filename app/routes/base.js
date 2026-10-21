@@ -24,9 +24,9 @@ router.post('/auth/login', function(req, res){
 });
 
 router.post('/auth/register', function(req, res){
-  if(!req.body.name || !req.body.email || !req.body.password || !req.body.passwordRepit){
+  if(!req.body.name || !req.body.email || !req.body.password || !req.body.passwordRepeat){
     return res.redirect('/register?error=All fields are mandatory.');
-  }else if(req.body.password !== req.body.passwordRepit){
+  }else if(req.body.password !== req.body.passwordRepeat){
     return res.redirect('/register?error=Password does not match.');
   }
   res.redirect('/list');
