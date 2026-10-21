@@ -1,5 +1,6 @@
 import express from 'express';
 import baseRouter from './routes/base.js';
+import messagesRouter from './routes/messages.js';
 import { connectDB } from './db.js';
 
 
@@ -7,6 +8,10 @@ import { connectDB } from './db.js';
 const app = express();
 //Gestiona las peticiones HTTP para que los valores de fonularios se puedan acceder a traves de req.body
 app.use(express.urlencoded({ extended: true }));
+
+//Poder devolver los resultados de la base de datos en formato json
+app.use(express.json());
+
 //Acceso a la carpeta public directamente desde el navegador
 app.use(express.static('public'));
 
@@ -14,6 +19,7 @@ app.set("view engine", "ejs");
 
 //Definimos el comportamiento de http://localhost/
 app.use('/', baseRouter);
+app.use('/messages', messagesRouter);
 
 //Conectamos con la base de datos
 connectDB();

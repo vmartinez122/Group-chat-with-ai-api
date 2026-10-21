@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'path';
 import { redirectLogin, redirectRegister } from '../controllers/base.js';
 
+
 const router = express.Router();
 
 router.get('/', function (req, res) {
@@ -29,6 +30,9 @@ router.get('/list', function (req,res){
 });
 
 router.get('/chat', function (req, res) {
+  //El chat ahora se gestiona en el router messages.
+  //1 ha de ser la ChanelID
+  //res.redirect('messages/1')
   res.render('chat');
 });
 
