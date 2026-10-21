@@ -18,16 +18,16 @@ router.get('/register', function(req, res){
 
 router.post('/auth/login', function(req, res){
   if(!req.body.name || !req.body.password){
-    return res.redirect('/login?error=Los campos son obligaorios');
+    return res.redirect('/login?error=All fields are mandatory.');
   };
   res.redirect('/list');
 });
 
 router.post('/auth/register', function(req, res){
   if(!req.body.name || !req.body.email || !req.body.password || !req.body.passwordRepit){
-    return res.redirect('/register?error=Los campos son obligaorios');
+    return res.redirect('/register?error=All fields are mandatory.');
   }else if(req.body.password !== req.body.passwordRepit){
-    return res.redirect('/register?error=Las contraseña a de ser la misma');
+    return res.redirect('/register?error=Password does not match.');
   }
   res.redirect('/list');
 });
