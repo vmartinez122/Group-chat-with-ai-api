@@ -1,6 +1,6 @@
 import express from 'express';
 import path from 'path';
-import { list } from '../controllers/base.js';
+import { redirectLogin, redirectRegister } from '../controllers/base.js';
 
 const router = express.Router();
 
@@ -17,19 +17,11 @@ router.get('/register', function(req, res){
 });
 
 router.post('/auth/login', function(req, res){
-  if(!req.body.name || !req.body.password){
-    return res.redirect('/login?error=All fields are mandatory.');
-  };
-  res.redirect('/list');
+  redirectLogin(req, res);
 });
 
 router.post('/auth/register', function(req, res){
-  if(!req.body.name || !req.body.email || !req.body.password || !req.body.passwordRepeat){
-    return res.redirect('/register?error=All fields are mandatory.');
-  }else if(req.body.password !== req.body.passwordRepeat){
-    return res.redirect('/register?error=Password does not match.');
-  }
-  res.redirect('/list');
+  redirectRegister(req, res);
 });
 
 router.get('/list', function (req,res){
