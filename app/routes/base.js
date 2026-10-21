@@ -16,11 +16,24 @@ router.get('/register', function(req, res){
   res.render('register');
 });
 
-router.post('/list', function(req, res){
+router.post('/auth/login', function(req, res){
   if(!req.body.name || !req.body.password){
     return res.redirect('/login?error=Los campos son obligaorios');
   };
-  res.render('chat-list');
+  res.redirect('/list');
+});
+
+router.post('/auth/register', function(req, res){
+  if(!req.body.name || !req.body.email || !req.body.password || !req.body.passwordRepit){
+    return res.redirect('/register?error=Los campos son obligaorios');
+  }else if(req.body.password !== req.body.passwordRepit){
+    return res.redirect('/register?error=Las contraseña a de ser la misma');
+  }
+  res.redirect('/list');
+});
+
+router.get('/list', function (req,res){
+  return res.render('chat-list');
 });
 
 router.get('/chat', function (req, res) {
