@@ -31,9 +31,9 @@ router.get('/list', function (req,res){
 
 router.get('/chat', function (req, res) {
   //El chat ahora se gestiona en el router messages.
-  //Temporalmente, redirijo a la pàgina correcta. 1 ha de ser la ChanelID
-  res.redirect('messages/1')
-  //res.render('chat');
+  //1 ha de ser la ChanelID
+  //res.redirect('messages/1')
+  res.render('chat');
 });
 
 router.get('/profile', function(req, res){
