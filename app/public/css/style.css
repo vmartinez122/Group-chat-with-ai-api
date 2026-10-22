@@ -1,6 +1,41 @@
+:root {
+  --primary: #303030;
+  --secondary: #3d3d3d;
+  --orange: #F5511E;
+  --orange-light:#f86a32;
+  --peach: #F8D6BA;
+  --peach-light: #FFEDE6;
+}
+
 body {
+  background: #F8D6BA;
   padding: 50px;
   font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+.h1{
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.btn{
+  background-color: var(--orange);
+  color: white;
+  font-weight: bold;
+  border-width: 3px;
+  border-color: var(--secondary);
+}
+
+.btn:hover{
+  background-color: var(--orange-light);
+  border-color: var(--orange);
+}
+
+.form-control {
+  background:#FFEDE6; border:0;
+}
+
+.card { border:0; border-radius:2rem;
 }
 
 a {
