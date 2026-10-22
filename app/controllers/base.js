@@ -17,3 +17,19 @@ export const redirectRegister = (req, res) => {
       }
       res.redirect('/list');
 }
+
+export const redirectChat = (req, res) => {
+    return res.redirect('/chat?id=' + req.body.id);
+}
+
+let messages =  [{content: "Hola", name: "Jose"}, {content: "Hola 2", name: "Pepe"}];
+
+
+export const newMessage = (req, res) => {
+    let newMessage = req.body.newMessage;
+
+    if (newMessage){
+        messages.push({content: req.body.newMessage, name:"Juan" });
+    }
+    res.render('/chat', {messages: messages});
+}

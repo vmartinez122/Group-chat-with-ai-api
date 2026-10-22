@@ -1,6 +1,6 @@
 import express from 'express';
 import path from 'path';
-import { redirectLogin, redirectRegister } from '../controllers/base.js';
+import { redirectLogin, redirectRegister, redirectChat, newMessage } from '../controllers/base.js';
 
 
 const router = express.Router();
@@ -28,6 +28,14 @@ router.post('/auth/register', function(req, res){
 router.get('/list', function (req,res){
   return res.render('chat-list');
 });
+
+router.post('/list', function (req, res){
+  redirectChat;
+})
+
+router.post('/chat', req, res){
+  res.redirect('/chat', {})
+}
 
 router.get('/chat', function (req, res) {
   //El chat ahora se gestiona en el router messages.

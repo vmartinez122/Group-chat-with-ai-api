@@ -12,13 +12,14 @@
     <h1>Chat</h1>
     <div id="chatText">
         <%for (m of messages){ %>
-            <div>
+            <div id="chat">
                 <span><%=m.name%>:</span>
                 <span><%=m.content%></span>
+            </div>
         <%}%>
     </div>
     <div id="chatBox">
-        <form action="post">
+        <form action="post" onsubmit="newMessage">
             <input type="text" name="newMessage">
             <input id="sendMsg" type="submit" value="Send">
         </form>
