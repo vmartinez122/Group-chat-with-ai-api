@@ -3,25 +3,24 @@
   <head>
     <meta charset="utf-8">
     <title>Chat</title>
-    <%
-        //TEMPORARY
-        let messages =  [{content: "Hola", name: "Jose"}, {content: "Hola 2", name: "Pepe"}]
-    %>
   </head>
   <body>
     <h1>Chat</h1>
     <div id="chatText">
-        <%for (m of messages){ %>
-            <div>
+        <%
+        //console.log("for div " + JSON.stringify(messages));
+          for (m of messages){ %>
+            <div id="chat">
                 <span><%=m.name%>:</span>
                 <span><%=m.content%></span>
+            </div>
         <%}%>
     </div>
     <div id="chatBox">
-        <form action="post">
-            <input type="text" name="newMessage">
-            <input id="sendMsg" type="submit" value="Send">
-        </form>
+      <form action="/chat" method="POST">
+        <input type="text" name="newMessage">
+        <input id="sendMsg" type="submit" value="Send">
+      </form>
     </div>
   </body>
 </html>
