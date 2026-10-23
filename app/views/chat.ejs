@@ -6,23 +6,23 @@
     <link href="/css/style.css" rel="stylesheet">
     <title>Chat</title>
   </head>
-  <body>
-    <h1>Chat</h1>
-    <div id="chatText">
+  <body class="d-flex flex-column vh-100">
+    <h1 class="h2 fw-bold p-3 m-0">Chat</h1>
+    <div id="chatText" class="flex-grow-1 overflow-auto d-flex flex-column gap-2 px-3">
         <%
         //console.log("for div " + JSON.stringify(messages));
           for (m of messages){ %>
-            <div id="chat">
-                <span><%=m.name%>:</span>
+            <div class="bubble rounded-4 px-3 py-2" id="chat">
+                <span class="fw-bold"><%=m.name%>:</span>
                 <span><%=m.content%></span>
             </div>
         <%}%>
     </div>
-    <div id="chatBox">
-      <form action="/chat" method="POST">
-        <input type="text" name="newMessage">
-        <input id="sendMsg" type="submit" value="Send">
-      </form>
+    <div class="p-3" id="chatBox">
+        <form action="chat" method="POST">
+            <input class="form-control rounded-pill px-4" type="text" name="newMessage" autocomplete="off" autofocus>
+            <input class="btn rounded-pill px-4" id="sendMsg" type="submit" value="Send">
+        </form>
     </div>
   </body>
 </html>

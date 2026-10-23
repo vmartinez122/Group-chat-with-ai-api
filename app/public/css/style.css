@@ -8,9 +8,19 @@
 }
 
 body {
-  background: #F8D6BA;
+  background: var(--peach);
   padding: 50px;
   font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+#chatBox {
+  height: 100px;
+  border: 1px solid #ccc;
+  overflow: scroll;
+}
+
+a {
+  color: #0e0f2c;
 }
 
 .h1{
@@ -22,12 +32,17 @@ body {
   background-color: var(--orange);
   color: white;
   font-weight: bold;
-  border-width: 3px;
-  border-color: var(--secondary);
 }
 
 .btn:hover{
   background-color: var(--orange-light);
+}
+
+.border-alt{
+  border-width: 3px;
+  border-color: var(--secondary);
+}
+.border-alt:hover{
   border-color: var(--orange);
 }
 
@@ -35,15 +50,9 @@ body {
   background:#FFEDE6; border:0;
 }
 
-.card { border:0; border-radius:2rem;
+.card {
+  border:0;
+  border-radius:2rem;
 }
 
-a {
-  color: #0e0f2c;
-}
 
-#chatBox {
-  height: 100px;
-  border: 1px solid #ccc;
-  overflow: scroll;
-}
