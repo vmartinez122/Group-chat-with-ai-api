@@ -27,9 +27,17 @@ let messages =  [{content: "Hola", name: "Jose"}, {content: "Hola 2", name: "Pep
 
 export const newMessage = (req, res) => {
     let newMessage = req.body.newMessage;
+    console.log(newMessage);
+    console.log(messages);
 
-    if (newMessage){
-        messages.push({content: req.body.newMessage, name:"Juan" });
+    if (newMessage) {
+        messages.push({content: newMessage,name: "Juan"});
+        console.log(messages);
     }
-    res.render('/chat', {messages: messages});
-}
+    console.log(newMessage);
+    res.redirect('/chat');
+};
+
+export const getMessages = (req, res) => {
+    res.render('chat', { messages: messages });
+};
