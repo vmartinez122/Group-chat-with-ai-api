@@ -25,6 +25,8 @@ services:
       - mongodb-data:/data/db
     networks:
       - mongodb_network
+    ports:
+      - 4523:8082
 
   mongo-express:
     image: mongo-express
