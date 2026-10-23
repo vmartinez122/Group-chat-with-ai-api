@@ -5,7 +5,6 @@ export const getRoomMessages = async (req, res) => {
   try {
     const { roomId } = req.params;
     const messages = await Message.find({ ChanelID: roomId }).sort({ Timestamp: 1 });
-    console.log(messages);
     return res.status(200).json(messages);
   } catch (error) {
     return res.status(500).json({ error: 'Error al obtener los mensajes de la sala.' });
@@ -27,7 +26,6 @@ export const createRoomMessage = async (req, res) => {
     });
 
     await newMessage.save();
-    console.log(newMessage);
     return res.status(201).json(newMessage);
   } catch (error) {
     return res.status(500).json({ error: 'Error al guardar el mensaje en la base de datos.' });
