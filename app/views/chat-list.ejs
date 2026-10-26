@@ -18,7 +18,7 @@
     <div class="list-group w-100">
     <%for (c of chats){ %>
       <div>
-          <a href="chat?id=<%=c.ChanelID%>"  class="list-group-item list-group-item-action d-flex align-items-center p-3 mb-3 rounded-4">
+          <a href="messages/<%=c.ChanelID%>"  class="list-group-item list-group-item-action d-flex align-items-center p-3 mb-3 rounded-4">
             <img alt="pfp" class="rounded-circle" width="56" height="56">
             <span class="flex-grow-1">
               <span class="fw-bold">Chat with <%=c.UserName%></span>

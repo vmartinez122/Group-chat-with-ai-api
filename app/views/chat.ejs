@@ -11,17 +11,17 @@
     <h1 class="h2 fw-bold p-3 m-0 border-bottom">Chat</h1>
     <div id="chatText" class="flex-grow-1 overflow-auto d-flex flex-column gap-2 p-3">
         <%
-        //console.log("for div " + JSON.stringify(messages));
-          for (m of messages){ %>
+        if (messages.Message){
+          for (const m of messages){ %>
             <div class="bubble align-self-start rounded-4 px-3 py-2">
                 <span class="fw-bold"><%=m.name%>:</span>
-                <span><%=m.content%></span>
+                <span><%=m.Message%></span>
             </div>
-        <%}%>
+        <%}}%>
     </div>
     <div class="p-3">
-        <form class="d-flex gap-2" action="chat" method="POST">
-            <input class="form-control rounded-pill px-3" type="text" name="newMessage" placeholder="Message <%=m.name%>..." autocomplete="off" autofocus>
+        <form class="d-flex gap-2" action="/messages/<%=roomId%>" method="POST">
+            <input class="form-control rounded-pill px-3" type="text" name="messageContent" placeholder="Message USERNAME..." autocomplete="off" autofocus>
             <input class="btn rounded-pill px-4" id="sendMsg" type="submit" id="sendMsg" type="submit" value="Send">
         </form>
     </div>

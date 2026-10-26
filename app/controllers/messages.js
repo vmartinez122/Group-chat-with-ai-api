@@ -4,8 +4,8 @@ import Message from '../models/messages.js';
 export const getRoomMessages = async (req, res) => {
   try {
     const { roomId } = req.params;
-    const messages = await Message.find({ ChanelID: roomId }).sort({ Timestamp: 1 });
-    return res.status(200).json(messages);
+    return await Message.find({ ChanelID: roomId }).sort({ Timestamp: 1 });
+    //return res.status(200).json(messages);
   } catch (error) {
     return res.status(500).json({ error: 'Error al obtener los mensajes de la sala.' });
   }
@@ -15,19 +15,22 @@ export const getRoomMessages = async (req, res) => {
 export const createRoomMessage = async (req, res) => {
   try {
     const { roomId } = req.params;
-    const { UserID, UserName, Message: messageContent, Type } = req.body;
+    //const { UserID, UserName, Message: messageContent, Type } = req.body;
 
     const newMessage = new Message({
       ChanelID: roomId,
-      UserID,
-      UserName,
-      Message: messageContent,
-      Type: Type || 'human'
+      UserID: 1,
+      UserName: 'Yo',
+      Message:  req.body.messageContent,
+      Type: 'human'
     });
-
     await newMessage.save();
-    return res.status(201).json(newMessage);
+    console.log("Mensaje guardado");
+    console.log(newMessage);
+    res.redirect('/messages/'+roomId);
+    //return res.status(201).json(newMessage);
   } catch (error) {
-    return res.status(500).json({ error: 'Error al guardar el mensaje en la base de datos.' });
+    console.log('Error al guardar mensaje:'+ error)
+    //return res.status(500).json({ error: 'Error al guardar el mensaje en la base de datos.' });
   }
 };

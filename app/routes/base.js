@@ -40,12 +40,10 @@ router.post('/list', function (req, res){
 //   res.render('chat');
 // });
 
-
+/*
 router.post('/chat', newMessage);
-
 router.get('/chat', getMessages);
-
-
+*/
 
 router.get('/profile', function(req, res){
   res.render('profile');
