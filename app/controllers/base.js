@@ -11,7 +11,7 @@ export const redirectLogin = (req, res) => {
 
 export const redirectRegister = (req, res) => {
     if(!req.body.name || !req.body.email || !req.body.password || !req.body.passwordRepeat){
-        return res.redirect('/register?error=All fields are mandatory.');
+        return res.redirect('/register?error=All fields are mandatory 3');
       }else if(req.body.password !== req.body.passwordRepeat){
         return res.redirect('/register?error=Password does not match.');
       }
