@@ -4,7 +4,6 @@ export const createUser = async (req, res) => {
     let username = req.body.name;
     let email = req.body.email;
     let password = req.body.password;
-    let passwordRepeat = req.body.passwordRepeat;
 
     if(!req.body.name || !req.body.email || !req.body.password || !req.body.passwordRepeat){
         return res.redirect('/register?error=All fields are mandatory 2.');
