@@ -1,6 +1,6 @@
 import express from 'express';
 import path from 'path';
-import { redirectLogin, redirectRegister, redirectChat, newMessage, getMessages } from '../controllers/base.js';
+import {newMessage, getMessages } from '../controllers/base.js';
 import { createUser, logUser } from "../controllers/users.js";
 
 const router = express.Router();
