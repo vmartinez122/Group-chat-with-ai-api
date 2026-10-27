@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'path';
-import { redirectLogin, redirectRegister, redirectChat, newMessage, getMessages } from '../controllers/base.js';
-
+import {newMessage, getMessages } from '../controllers/base.js';
+import { createUser, logUser } from "../controllers/users.js";
 
 const router = express.Router();
 
@@ -13,17 +13,13 @@ router.get('/login',function(req,res){
   res.render('login');
 });
 
+router.post('/auth/login', logUser);
+
 router.get('/register', function(req, res){
   res.render('register');
 });
 
-router.post('/auth/login', function(req, res){
-  redirectLogin(req, res);
-});
-
-router.post('/auth/register', function(req, res){
-  redirectRegister(req, res);
-});
+router.post('/auth/register', createUser);
 
 router.get('/list', function (req,res){
   return res.render('chat-list');
