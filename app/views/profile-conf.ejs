@@ -11,9 +11,12 @@
     <div class="card p-4 text-center d-flex flex-column justify-content-center align-items-center">
       <h1 class="h2 fw-bold mb-4">Edit profile</h1>
 
-      <form action="/conf" method="POST" class="w-100 d-flex flex-column align-items-center">
-        <input class="form-control rounded-pill mb-3" type="text" id="name" name="name" value="Name" placeholder="Name" required>
-        <input class="form-control rounded-pill mb-4" type="text" id="status" name="status" value="Status" placeholder="Status">
+      <form action="/profile/conf" method="POST" class="w-100 d-flex flex-column align-items-center">
+        <label for="name" class="form-label align-self-start ms-2 fw-bold">Name</label>
+        <input class="form-control rounded-pill mb-3" type="text" id="name" name="name" value="<%= user.username %>" placeholder="Name" required>
+        
+        <label for="status" class="form-label align-self-start ms-2 fw-bold">Status</label>
+        <input class="form-control rounded-pill mb-4" type="text" id="status" name="status" value="<%= user.status || '' %>" placeholder="Status">
 
         <button type="submit" class="btn border-alt rounded-pill w-100 mb-2">Save</button>
       </form>

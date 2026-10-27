@@ -37,4 +37,66 @@ export const logUser = async (req, res) => {
     }catch(error){
         console.log(error);
     }
-}
+};
+
+export const logout = (req, res) => {
+    req.session.destroy((err) => {
+        if (err) {
+            console.error('Error al destruir la sesión:', err);
+            return res.redirect('/list');
+        }
+        res.clearCookie('connect.sid');
+        res.redirect('/login');
+    });
+};
+
+
+export const getProfile = async (req, res) => {
+    try {
+        const user = await User.findById(req.session.user);
+        if (!user) return res.redirect('/login');
+        res.render('profile', { user, isOtherUser: false });
+    } catch (error) {
+        console.error(error);
+        res.redirect('/list');
+    }
+};
+
+export const getEditProfile = async (req, res) => {
+    try {
+        const user = await User.findById(req.session.user);
+        if (!user) return res.redirect('/login');
+        res.render('profile-conf', { user });
+    } catch (error) {
+        console.error(error);
+        res.redirect('/profile');
+    }
+};
+
+export const updateProfile = async (req, res) => {
+    const { name, status } = req.body;
+    try {
+        await User.findByIdAndUpdate(req.session.user, {
+            username: name,
+            status: status
+        });
+        res.redirect('/profile');
+    } catch (error) {
+        console.error(error);
+        res.redirect('/profile/conf');
+    }
+};
+
+export const getUserProfileById = async (req, res) => {
+    try {
+        const targetUser = await User.findById(req.params.id);
+        if (!targetUser) return res.redirect('/list');
+        res.render('profile', { 
+            user: targetUser,
+            isOtherUser: true
+        });
+    } catch (error) {
+        console.error(error);
+        res.redirect('/list');
+    }
+};

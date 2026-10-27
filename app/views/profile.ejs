@@ -9,15 +9,24 @@
   </head>
   <body class="d-flex justify-content-center align-items-center vh-100">
     <div class="card p-4 text-center d-flex flex-column justify-content-center align-items-center">
-      <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; background-color: var(--peach-light) !important;">
-        <span class="fw-bold text-secondary">PHOTO</span>
+      
+      <div class="rounded-circle overflow-hidden mb-3 d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background-color: var(--peach-light);">
+        <% if (user.avatar) { %>
+          <img src="<%= user.avatar %>" alt="Profile Photo" class="w-100 h-100 object-fit-cover">
+        <% } else { %>
+          <span class="fw-bold text-secondary">PHOTO</span>
+        <% } %>
       </div>
       
-      <h1 class="h2 fw-bold mb-1">Aiman</h1>
-      <p class="text-muted mb-4">El Malmine</p>
+      <h1 class="h2 fw-bold mb-1"><%= user.username %></h1>
+      
+      <p class="text-muted mb-4"><%= user.status || 'Sin estado' %></p>
       
       <div class="d-flex flex-column gap-3 w-100">
-        <a href="/profile/conf" class="btn border-alt rounded-pill text-decoration-none">Edit profile</a>
+        <% if (!isOtherUser) { %>
+          <a href="/profile/conf" class="btn border-alt rounded-pill text-decoration-none">Edit profile</a>
+        <% } %>
+
         <a href="/list" class="btn border-alt rounded-pill text-decoration-none">Go back to chats</a>
       </div>
     </div>
