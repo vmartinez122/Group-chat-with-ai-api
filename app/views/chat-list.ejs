@@ -14,6 +14,16 @@
   </head>
   <body class="d-flex justify-content-center align-items-center min-vh-100 p-3">
     <div class="card p-4 text-center">
+      <div class="d-flex justify-content-between align-items-center mb-3 w-100">
+        <a href="/profile" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+          Profile
+        </a>
+        <form action="/auth/logout" method="POST" class="m-0">
+          <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+            Logout
+          </button>
+        </form>
+      </div>
     <h1 class="fw-bold mb-3">Lista de chats</h1>
     <div class="list-group w-100">
     <%for (c of chats){ %>
