@@ -7,13 +7,20 @@
     </head>
     <body class="d-flex justify-content-center align-items-center vh-100">
         <div class="card p-4 text-center d-flex flex-column justify-content-center align-items-center">
-        <h1 class="h1 fw-bold p-4">Login</h1>
-        <form action="/auth/login" method="post">
-            <input class="form-control rounded-pill" type="text" id="user_email" name="email" placeholder="Email"><br>
-            <input class="form-control rounded-pill" type="password" id="user_pwd" name="password" placeholder="Password"><br>
-            <input class="btn rounded-pill border-alt" type="submit" value="Login">
-        </form>
-        <a href="register">Create new account</a>
+            <h1 class="h1 fw-bold p-4">Login</h1>
+            <form action="/auth/login" method="post">
+                <input class="form-control rounded-pill" type="text" id="user_email" name="email" placeholder="Email"><br>
+                <input class="form-control rounded-pill" type="password" id="user_pwd" name="password" placeholder="Password"><br>
+                <% 
+                    if (error){%>
+                        <div class="alert alert-danger dis" role="alert" id="alert-login">
+                            <%= error %>
+                        </div>
+                    <%}
+                %>
+                <input class="btn rounded-pill border-alt" type="submit" value="Login">
+            </form>
+            <a href="register">Create new account</a>
         </div>
     </body>
 </html>

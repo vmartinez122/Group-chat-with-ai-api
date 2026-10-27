@@ -14,6 +14,13 @@
             <input class="m-3 form-control rounded-pill"  type="email" name="email" id="email" placeholder="Email">
             <input class="m-3 form-control rounded-pill"  type="password" name="password" id="password" placeholder="Password">
             <input class="m-3 form-control rounded-pill"  type="password" name="passwordRepeat" id="passwordRepeat" placeholder="Repeat password"><br>
+            <% 
+                if (error){%>
+                    <div class="alert alert-danger dis" role="alert" id="alert-login">
+                        <%= error %>
+                    </div>
+                <%}
+            %>
             <input class="btn rounded-pill border-alt" type="submit" name="enviar" id="enviar" value="Submit">
         </form>
     </body>

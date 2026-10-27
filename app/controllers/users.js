@@ -1,5 +1,7 @@
 import User from '../models/users.js';
 
+let num = 5;
+
 export const createUser = async (req, res) => {
     let username = req.body.name;
     let email = req.body.email;
@@ -23,6 +25,8 @@ export const createUser = async (req, res) => {
 
 export const logUser = async (req, res) => {
     if(!req.body.email || !req.body.password){
+        num--;
+        console.log(num);
         return res.redirect('/login?error=All fields are mandatory.');
     };
     try {
