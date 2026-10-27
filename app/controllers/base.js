@@ -17,3 +17,13 @@ export const redirectRegister = (req, res) => {
       }
       res.redirect('/list');
 }
+
+export const logout = (req, res) => {
+    /*req.session.destroy((err) => {
+      if (err) {
+        console.error('Error al destruir sesión:', err);
+      }
+      res.clearCookie('connect.sid');*/
+      res.redirect('/login');
+    //});
+};
