@@ -5,6 +5,7 @@ const router = express.Router();
 
 // GET /messages/:roomId -> Obtener mensajes de la sala
 router.get('/:roomId', async function(req, res) {
+    console.log(req.session.user);
     const messages = await getRoomMessages(req, res);
     res.render('chat', {messages, roomId: req.params.roomId});
 });
