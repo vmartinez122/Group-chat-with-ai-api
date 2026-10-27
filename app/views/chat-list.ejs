@@ -4,11 +4,6 @@
     { ChanelID: 1, UserName: "Jose" },
     { ChanelID: 2, UserName: "Pepe" }
   ];
-
-  // Each person always gets the same avatar colour, derived from their name
-  const tones = ["primary", "success", "warning", "info", "danger"];
-  const toneFor = (name) =>
-    tones[[...name].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % tones.length];
 -%>
 <!DOCTYPE html>
 <html lang="en">
