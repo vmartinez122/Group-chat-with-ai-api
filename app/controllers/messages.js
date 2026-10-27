@@ -15,6 +15,7 @@ export const createRoomMessage = async (req, res) => {
   try {
     const { roomId } = req.params;
     //const { UserID, UserName, Message: messageContent, Type } = req.body;
+    //Los valores son temporales
     const newMessage = new Message({
       ChanelID: roomId,
       UserName: 'Yo',
