@@ -23,12 +23,12 @@ export const createUser = async (req, res) => {
 };
 
 export const logUser = async (req, res) => {
-    if(!req.body.name || !req.body.password){
+    if(!req.body.email || !req.body.password){
         return res.redirect('/login?error=All fields are mandatory.');
     };
 
     try {
-        const search = await User.findOne({username: req.body.name, password: req.body.password});
+        const search = await User.findOne({email: req.body.email, password: req.body.password});
         if (!search) {
             return res.redirect("/login?error= user does not exist.");
         }else{
