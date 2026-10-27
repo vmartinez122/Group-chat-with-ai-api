@@ -11,13 +11,13 @@
     <h1 class="h2 fw-bold p-3 m-0 border-bottom">Chat</h1>
     <div id="chatText" class="flex-grow-1 overflow-auto d-flex flex-column gap-2 p-3">
         <%
-        if (messages.Message){
+        //let messages = []; //TEMP
           for (const m of messages){ %>
             <div class="bubble align-self-start rounded-4 px-3 py-2">
-                <span class="fw-bold"><%=m.name%>:</span>
+                <span class="fw-bold"><%=m.UserName%>:</span>
                 <span><%=m.Message%></span>
             </div>
-        <%}}%>
+        <%}%>
     </div>
     <div class="p-3">
         <form class="d-flex gap-2" action="/messages/<%=roomId%>" method="POST">
