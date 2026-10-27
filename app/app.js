@@ -1,5 +1,6 @@
 import express from 'express';
 import baseRouter from './routes/base.js';
+import sessions from 'express-session';
 import messagesRouter from './routes/messages.js';
 import { connectDB } from './db.js';
 
@@ -16,7 +17,15 @@ app.use(express.json());
 app.use(express.static('public'));
 
 app.set("view engine", "ejs");
-
+app.use(sessions({
+  secret: "thisismysecrctekeyfhrgfgrfrty84fwir767",
+  saveUninitialized: false,
+  resave: false,
+  cookie: { 
+    maxAge: 1000 * 60 * 60 * 24,
+    secure: false 
+  }
+}));
 //Definimos el comportamiento de http://localhost/
 app.use('/', baseRouter);
 app.use('/messages', messagesRouter);

@@ -6,7 +6,7 @@ export const createUser = async (req, res) => {
     let password = req.body.password;
 
     if(!req.body.name || !req.body.email || !req.body.password || !req.body.passwordRepeat){
-        return res.redirect('/register?error=All fields are mandatory 2.');
+        return res.redirect('/register?error=All fields are mandatory.');
       }else if(req.body.password !== req.body.passwordRepeat){
         return res.redirect('/register?error=Password does not match.');
       }
@@ -15,7 +15,7 @@ export const createUser = async (req, res) => {
         let newUser = new User({username, email, password});
         await newUser.save();
         req.newUser = newUser;
-        return res.redirect('/list');
+        return res.redirect('/login');
     }catch(error){
         return res.redirect('/register?error=Username or email already in use.');
     }
@@ -25,12 +25,13 @@ export const logUser = async (req, res) => {
     if(!req.body.email || !req.body.password){
         return res.redirect('/login?error=All fields are mandatory.');
     };
-
     try {
         const search = await User.findOne({email: req.body.email, password: req.body.password});
         if (!search) {
             return res.redirect("/login?error= user does not exist.");
         }else{
+            req.session.user = search._id;
+            console.log(req.session.user);
             return res.redirect("/list");
         }
     }catch(error){

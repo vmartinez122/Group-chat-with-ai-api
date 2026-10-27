@@ -12,6 +12,7 @@
     "debug": "~2.6.9",
     "ejs": "7.0.1",
     "express": "^4.17.1",
+    "express-session": "^1.19.0",
     "mongoose": "^8.24.5"
   },
   "devDependencies": {
