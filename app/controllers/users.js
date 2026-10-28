@@ -1,7 +1,5 @@
 import User from '../models/users.js';
 
-let num = 5;
-
 export const createUser = async (req, res) => {
     let username = req.body.name;
     let email = req.body.email;
@@ -23,11 +21,23 @@ export const createUser = async (req, res) => {
     }
 };
 
+let num = 5;
+let currentTime;
+let banTime;
+
 export const logUser = async (req, res) => {
+    if (banTime && banTime >= Date.now()){
+        return res.redirect('/login?error=Too many attempts');
+    }
     if(!req.body.email || !req.body.password){
         num--;
-        console.log(num);
-        return res.redirect('/login?error=All fields are mandatory.');
+        if (num == 0){
+            currentTime = new Date;
+            banTime = Date.now() + 5 * 60 * 1000;
+            num = 5;
+            return res.redirect('/login?error=Too many attempts');
+        }
+        return res.redirect('/login?error=All fields are mandatory ' + num + " letf");
     };
     try {
         const search = await User.findOne({email: req.body.email, password: req.body.password});

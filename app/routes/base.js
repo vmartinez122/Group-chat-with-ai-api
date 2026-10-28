@@ -17,7 +17,7 @@ router.get('/login?:error',function(req,res){
 router.post('/auth/login', logUser);
 
 router.get('/register', function(req, res){
-  res.render('register', {error: req.query.error}, {number: countDown});
+  res.render('register', {error: req.query.error});
 });
 
 router.post('/auth/register', createUser);

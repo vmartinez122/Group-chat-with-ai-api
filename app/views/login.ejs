@@ -18,7 +18,13 @@
                         </div>
                     <%}
                 %>
-                <input class="btn rounded-pill border-alt" type="submit" value="Login">
+                <%
+                    if (error == "Too many attempts" ){%>
+                        <input class="btn rounded-pill border-alt" type="submit" value="Login" disabled>
+                    <%}else{%>
+                        <input class="btn rounded-pill border-alt" type="submit" value="Login">
+                    <%}
+                %>
             </form>
             <a href="register">Create new account</a>
         </div>
