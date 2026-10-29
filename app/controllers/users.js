@@ -31,6 +31,7 @@ export const logUser = async (req, res) => {
     }
     if(!req.body.email || !req.body.password){
         num--;
+        console.log(num);
         if (num == 0){
             currentTime = new Date;
             banTime = Date.now() + 5 * 60 * 1000;
