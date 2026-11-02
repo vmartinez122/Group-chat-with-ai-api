@@ -9,14 +9,14 @@ router.get('/', function (req, res) {
   res.render('index');
 });
 
-router.get('/login',function(req,res){
-  res.render('login');
+router.get('/login?:error',function(req,res){
+  res.render('login', {error: req.query.error});
 });
 
 router.post('/auth/login', logUser);
 
 router.get('/register', function(req, res){
-  res.render('register');
+  res.render('register', {error: req.query.error});
 });
 
 router.post('/auth/register', createUser);
