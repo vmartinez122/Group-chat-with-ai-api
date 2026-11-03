@@ -1,4 +1,5 @@
 import User from '../models/users.js';
+import mongoose from 'mongoose';
 
 export const createUser = async (req, res) => {
     let username = req.body.name;
@@ -52,4 +53,51 @@ export const logUser = async (req, res) => {
     } catch (error) {
         console.log(error);
     }
-}
+};
+
+export const logout = (req, res) => {
+    req.session.destroy();
+    res.clearCookie('connect.sid');
+    res.redirect('/login');
+};
+
+
+export const getProfile = async (req, res) => {
+    const user = await User.findById(req.session.user);
+    if (!user) {
+        return res.redirect('/login');
+    }
+    res.render('profile', { user: user, isOtherUser: false });
+};
+
+export const getEditProfile = async (req, res) => {
+    const user = await User.findById(req.session.user);
+    if (!user) {
+        return res.redirect('/login');
+    }
+    res.render('profile-conf', { user: user });
+};
+
+export const updateProfile = async (req, res) => {
+    await User.findByIdAndUpdate(req.session.user, {
+        username: req.body.name,
+        status: req.body.status
+    });
+    res.redirect('/profile');
+};
+
+export const getUserProfileById = async (req, res) => {
+    try {
+        const userId = req.params.id;
+        if (!mongoose.Types.ObjectId.isValid(userId)) {
+            return res.redirect('/list');
+        }
+        const user = await User.findById(userId);
+        if (!user) {
+            return res.redirect('/list');
+        }
+        res.render('profile', { user: user, isOtherUser: true });
+    } catch (error) {
+        res.redirect('/list');
+    }
+};
