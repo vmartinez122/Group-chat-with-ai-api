@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'path';
 //import {newMessage, getMessages } from '../controllers/base.js';
-import { createUser, logUser, logout, getProfile, getEditProfile, updateProfile, getUserProfileById } from "../controllers/users.js";
+import { createUser, logUser, logout, getProfile, getEditProfile, updateProfile, getUserProfileById, isAuth } from "../controllers/users.js";
 
 const router = express.Router();
 
@@ -21,20 +21,16 @@ router.get('/register', function(req, res){
 
 router.post('/auth/register', createUser);
 
-router.get('/list', function (req,res){
+router.get('/list', isAuth, function (req, res) {
   return res.render('chat-list');
 });
 
-router.get('/profile', getProfile);
+router.post('/auth/logout', isAuth, logout);
 
-router.get('/profile/conf', getEditProfile);
+router.get('/profile', isAuth, getProfile);
+router.get('/profile/conf', isAuth, getEditProfile);
+router.post('/profile/conf', isAuth, updateProfile);
 
-router.post('/auth/logout', logout);
-
-router.get('/profile', getProfile);
-router.get('/profile/conf', getEditProfile);
-router.post('/profile/conf', updateProfile);
-
-router.get('/profile/:id', getUserProfileById);
+router.get('/profile/:id', isAuth, getUserProfileById);
 
 export default router;

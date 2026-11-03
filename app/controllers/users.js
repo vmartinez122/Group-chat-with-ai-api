@@ -101,3 +101,11 @@ export const getUserProfileById = async (req, res) => {
         res.redirect('/list');
     }
 };
+
+export const isAuth = (req, res, next) => {
+    if (req.session && req.session.user) {
+        next();
+    } else {
+        res.redirect('/login');
+    }
+};
