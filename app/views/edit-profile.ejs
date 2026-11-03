@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" name="viewport">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit profile</title>
+  <link rel="stylesheet" href="/css/profile.css">
+</head>
+
+<body>
+  <main class="profile">
+    <h2>Edit profile</h2>
+
+    <form action="/edit" method="POST" class="profile-form">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" value="<%= user.name %>" required>
+
+      <label for="status">Status</label>
+      <input type="text" id="status" name="status" value="<%= user.status %>">
+
+      <button type="submit" class="profile-back">Save</button>
+    </form>
+
+    <a href="/profile" class="profile-box">Cancel</a>
+  </main>
+</body>
+
+</html>

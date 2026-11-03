@@ -1,42 +1,60 @@
+<%
+  // TEMPORARY: remove once the route passes `chats`
+  const chats = [
+    { ChanelID: 1, UserName: "Jose" },
+    { ChanelID: 2, UserName: "Pepe" }
+  ];
+-%>
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" name="viewport">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="/css/style.css" rel="stylesheet">
-    <title>Chat List</title>
-    <%
-    // TEMPORARY
-    let chats = [
-      {ChanelID: 1, UserName: "Jose"}, {ChanelID: 2, UserName: "Pepe"}
-    ];
-    %>
-  </head>
-  <body class="d-flex justify-content-center align-items-center min-vh-100 p-3">
-    <div class="card p-4 text-center">
-      <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-        <a href="/profile" class="btn btn-outline-primary btn-sm rounded-pill px-3">
-          Profile
-        </a>
-        <form action="/auth/logout" method="POST" class="m-0">
-          <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">
-            Logout
-          </button>
-        </form>
-      </div>
-    <h1 class="fw-bold mb-3">Lista de chats</h1>
-    <div class="list-group w-100">
-    <%for (c of chats){ %>
-      <div>
-          <a href="messages/<%=c.ChanelID%>"  class="list-group-item list-group-item-action d-flex align-items-center p-3 mb-3 rounded-4">
-            <img alt="pfp" class="rounded-circle" width="56" height="56">
-            <span class="flex-grow-1">
-              <span class="fw-bold">Chat with <%=c.UserName%></span>
-            </span>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chats</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/chat.css" rel="stylesheet">
+</head>
+
+<body class="bg-peach-light">
+  <div class="container-fluid px-0">
+    <div class="row mx-0 justify-content-center">
+      <main class="col-12 col-md-8 col-lg-6 col-xl-5 min-vh-100 bg-body border-start border-end p-0">
+        <header class="p-4 border-bottom d-flex align-items-start justify-content-between gap-3">
+          <div>
+            <h1 class="h2 fw-bold mb-1">Chats</h1>
+            <p class="text-body-secondary mb-0">
+              <%= chats.length %> <%= chats.length === 1 ? "conversation" : "conversations" %>
+            </p>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <a href="/profile" class="btn btn-outline-primary btn-sm rounded-pill px-3">Profile</a>
+            <form action="/auth/logout" method="POST" class="m-0">
+              <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">Logout</button>
+            </form>
+          </div>
+        </header>
+        <% if (chats.length === 0) { %>
+        <p class="text-body-secondary p-4 mb-0">
+          No conversations yet. They will show up here when someone messages you.
+        </p>
+        <% } else { %>
+        <nav class="list-group list-group-flush" aria-label="Conversations">
+          <% for (const c of chats) { %>
+          <a href="messages/<%= c.ChanelID %>" class="list-group-item list-group-item-action d-flex align-items-center gap-3 p-3">
+            <svg width="56" height="56" viewBox="0 0 48 48" role="img" aria-label="<%= c.UserName %>" class="rounded-circle flex-shrink-0 text-bg-danger %>">
+              <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="600" fill="currentColor"><%= c.UserName.charAt(0).toUpperCase() %></text>
+            </svg>
+            <span class="fs-5 fw-semibold text-truncate"><%= c.UserName %></span>
           </a>
-      </div>
-    <%}%>
+          <% } %>
+        </nav>
+        <% } %>
+
+      </main>
     </div>
   </div>
-  </body>
+</body>
+
 </html>
