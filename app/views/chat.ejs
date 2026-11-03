@@ -15,47 +15,35 @@
       <main class="col-12 col-md-8 col-lg-6 col-xl-5 vh-100 d-flex flex-column bg-body border-start border-end p-0">
 
         <header class="d-flex align-items-center gap-3 p-3 border-bottom">
-          <a href="/list" class="link-secondary link-underline link-underline-opacity-0">&lsaquo; Chats</a>
-          <svg width="40" height="40" viewBox="0 0 48 48" role="img" class="rounded-circle flex-shrink-0 text-bg-danger">
-            <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="600" fill="currentColor"><%= "Jose".charAt(0).toUpperCase() %></text>
-          </svg>
-          <h1 class="h5 fw-semibold mb-0 text-truncate">Jose</h1>
-          <a href="/profile/:id" class="btn btn-outline-primary btn-sm rounded-pill px-3">
-            Profile
-          </a>
-        </header>
+        <a href="/list" class="link-secondary link-underline link-underline-opacity-0 flex-shrink-0">&lsaquo; Chats</a>
+        <svg width="40" height="40" viewBox="0 0 48 48" role="img" class="rounded-circle flex-shrink-0 text-bg-danger">
+          <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="600" fill="currentColor"><%= "Jose".charAt(0).toUpperCase() %></text>
+        </svg>
+        <h1 class="h5 fw-semibold mb-0 text-truncate flex-grow-1" style="min-width: 0;">Jose</h1>
+        <a href="/profile/:id" class="btn btn-outline-primary btn-sm rounded-pill px-3 flex-shrink-0">Profile</a>
+      </header>
 
         <div id="chatText" class="flex-grow-1 overflow-auto d-flex flex-column px-3 pb-3" role="log" aria-live="polite">
           <% if (messages.length === 0) { %>
           <p class="text-body-secondary text-center my-auto">No messages yet. Say hello to Jose.</p>
           <% } %>
-
           <%
           let prev = null;
-          let prevDay = null;
           for (const m of messages) {
-            const mine = m.UserName == 'Yo'; //session username
+            const mine = m.UserName == 'Yo';
             const startsGroup = m.UserName !== prev;
-            const msgDate = new Date(m.Timestamp);
-            const day = formatDate(msgDate);
-            const newDay = day !== prevDay;
-            prevDay = day;
-            prev = m.UserName; %>
-          <% if (newDay) { %>
-          <div class="text-center text-secondary small mt-3">---- <%= dayLabel(msgDate) %> ----</div>
-          <% } %>
-          <div class="row mx-0 <%= startsGroup ? 'mt-3' : 'mt-1' %>">
-            <div class="col-9 <%= mine ? 'offset-3 text-end' : '' %>">
-              <% if (startsGroup) { %>
-              <div class="small text-body-secondary mb-1 px-2"><%= m.UserName %></div>
-              <% } %>
-              <span class="d-inline-block text-start text-break rounded-4 px-3 py-2 <%= mine ? 'text-bg-primary' : 'bg-body-secondary' %>"><%= m.Message %></span>
-              <div class="d-inline-block text-secondary text-start"><%= msgDate.getHours() %>:<%= msgDate.getMinutes() %></div>
+            prev = m.UserName;
+          %>
+            <div class="row mx-0 chat-msg <%= startsGroup ? 'mt-3' : 'mt-1' %>"
+                data-timestamp="<%= new Date(m.Timestamp).toISOString() %>">
+              <div class="col-9 <%= mine ? 'offset-3 text-end' : '' %>">
+                <div class="sender-name small text-body-secondary mb-1 px-2 <%= startsGroup ? '' : 'd-none' %>"><%= m.UserName %></div>
+                <span class="d-inline-block text-start text-break rounded-4 px-3 py-2 <%= mine ? 'text-bg-primary' : 'bg-body-secondary' %>"><%= m.Message %></span>
+                <span class="msg-time d-inline-block text-secondary small"></span>
+              </div>
             </div>
-          </div>
           <% } %>
         </div>
-
         <footer class="border-top p-3">
           <form action="/messages/<%=roomId%>" method="POST">
             <div class="input-group input-group-lg">
@@ -64,7 +52,6 @@
             </div>
           </form>
         </footer>
-
       </main>
     </div>
   </div>

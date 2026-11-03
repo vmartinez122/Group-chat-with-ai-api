@@ -1,10 +1,7 @@
 /*Para editar colores de bootstrap*/
 /*https://getbootstrap.com/docs/5.3/customize/color/*/
 :root {
-  --primary: #303030;
-  --secondary: #3d3d3d;
   --peach: #F8D6BA;
-  --peach-light: #FFEDE6;
   --orange: rgb(245, 81, 30);
   --orange-light:rgb(248, 106, 50);
 
