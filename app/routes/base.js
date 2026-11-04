@@ -2,11 +2,13 @@ import express from 'express';
 import path from 'path';
 //import {newMessage, getMessages } from '../controllers/base.js';
 import { createUser, logUser, logout, getProfile, getEditProfile, updateProfile, getUserProfileById, isAuth } from "../controllers/users.js";
+import os from 'os';
 
 const router = express.Router();
 
 router.get('/', function (req, res) {
-  //res.send(os.hostname());
+  //docker compose logs -f app 
+  console.log("Hostname: "+os.hostname());
   res.render('index');
 });
 
