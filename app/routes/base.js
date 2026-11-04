@@ -7,6 +7,7 @@ import os from 'os';
 const router = express.Router();
 
 router.get('/', function (req, res) {
+  //docker compose logs -f app 
   console.log("Hostname: "+os.hostname());
   res.render('index');
 });
