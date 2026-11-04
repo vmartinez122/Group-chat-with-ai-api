@@ -1,9 +1,10 @@
 <%
   // TEMPORARY: remove once the route passes `chats`
+  /*
   const chats = [
     { ChanelID: 1, UserName: "Jose" },
     { ChanelID: 2, UserName: "Pepe" }
-  ];
+  ];*/
 -%>
 <!DOCTYPE html>
 <html lang="en">
@@ -42,11 +43,11 @@
         <% } else { %>
         <nav class="list-group list-group-flush" aria-label="Conversations">
           <% for (const c of chats) { %>
-          <a href="messages/<%= c.ChanelID %>" class="list-group-item list-group-item-action d-flex align-items-center gap-3 p-3">
+          <a href="messages/<%= c._id %>" class="list-group-item list-group-item-action d-flex align-items-center gap-3 p-3">
             <svg width="56" height="56" viewBox="0 0 48 48" role="img" aria-label="<%= c.UserName %>" class="rounded-circle flex-shrink-0 text-bg-danger %>">
               <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="600" fill="currentColor"><%= c.UserName.charAt(0).toUpperCase() %></text>
             </svg>
-            <span class="fs-5 fw-semibold text-truncate"><%= c.UserName %></span>
+            <span class="fs-5 fw-semibold text-truncate"><%= c.RoomName %></span>
           </a>
           <% } %>
         </nav>
