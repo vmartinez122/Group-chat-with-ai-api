@@ -6,6 +6,7 @@ import { createUser, logUser, logout, getProfile, getEditProfile, updateProfile,
 const router = express.Router();
 
 router.get('/', function (req, res) {
+  //res.send(os.hostname());
   res.render('index');
 });
 
@@ -18,7 +19,7 @@ router.post('/auth/login', logUser);
 router.get('/register', function(req, res){
   res.render('register', {error: req.query.error});
 });
-
+  
 router.post('/auth/register', createUser);
 
 router.get('/list', isAuth, function (req, res) {

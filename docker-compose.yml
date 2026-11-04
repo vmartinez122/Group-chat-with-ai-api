@@ -16,7 +16,7 @@ services:
     depends_on:
       - mongodb
     networks:
-      - mongodb_network
+      - abp_network
 
   mongodb:
     image: mongo
@@ -26,7 +26,7 @@ services:
     volumes:
       - mongodb-data:/data/db
     networks:
-      - mongodb_network
+      - abp_network
     ports:
       - 4523:8082
 
@@ -44,7 +44,7 @@ services:
     depends_on:
       - mongodb
     networks:
-      - mongodb_network
+      - abp_network
     ports:
       - 8083:8081
 
@@ -57,13 +57,13 @@ services:
     depends_on:
       - app
     networks:
-      - mongodb_network
+      - abp_network
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf
 
 networks:
-  mongodb_network:
-    name: mongodb_network
+  abp_network:
+    name: abp_network
 
 volumes:
   mongodb-data:
