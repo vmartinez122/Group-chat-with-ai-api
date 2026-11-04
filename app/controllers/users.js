@@ -22,30 +22,26 @@ export const createUser = async (req, res) => {
     }
 };
 
-let num = 5;
-let currentTime;
-let banTime;
-
 export const logUser = async (req, res) => {
-    if (banTime && banTime >= Date.now()){
+    if (req.session.banTime && req.session.banTime >= Date.now()){
         return res.redirect('/login?error=Too many attempts');
     }
+    if (req.session.num === undefined) req.session.num = 5;
     try {
         const search = await User.findOne({ email: req.body.email, password: req.body.password });
         if (!search || !req.body.email || !req.body.password) {
-            num--;
-            console.log(num);
-            if (num == 0) {
-                currentTime = new Date();
-                banTime = Date.now() + 5 * 60 * 1000;
-                num = 5;
+            req.session.num--;
+            console.log(req.session.num);
+            if (req.session.num == 0) {
+                req.session.banTime = Date.now() + 5 * 60 * 1000;
+                req.session.num = 5;
                 return res.redirect('/login?error=Too many attempts');
             }
             if (!search) {
-                return res.redirect('/login?error=Invalid email or password. ' + num + " left");
+                return res.redirect('/login?error=Invalid email or password. ' + req.session.num + " left");
             }
         } else {
-            num = 5;
+            req.session.num = 5;
             req.session.user = search._id;
             console.log(req.session.user);
             return res.redirect("/list");
