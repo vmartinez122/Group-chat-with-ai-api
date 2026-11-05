@@ -42,8 +42,9 @@ export const logUser = async (req, res) => {
             }
         } else {
             req.session.num = 5;
-            req.session.user = search._id;
-            console.log(req.session.user);
+            req.session.userId = search._id;
+            req.session.userName = search.username;
+            console.log("New Session:",req.session);
             return res.redirect("/list");
         }
     } catch (error) {
@@ -59,7 +60,7 @@ export const logout = (req, res) => {
 
 
 export const getProfile = async (req, res) => {
-    const user = await User.findById(req.session.user);
+    const user = await User.findById(req.session.userId);
     if (!user) {
         return res.redirect('/login');
     }
@@ -67,7 +68,7 @@ export const getProfile = async (req, res) => {
 };
 
 export const getEditProfile = async (req, res) => {
-    const user = await User.findById(req.session.user);
+    const user = await User.findById(req.session.userId);
     if (!user) {
         return res.redirect('/login');
     }
@@ -75,7 +76,7 @@ export const getEditProfile = async (req, res) => {
 };
 
 export const updateProfile = async (req, res) => {
-    await User.findByIdAndUpdate(req.session.user, {
+    await User.findByIdAndUpdate(req.session.userId, {
         username: req.body.name,
         status: req.body.status
     });
@@ -99,7 +100,7 @@ export const getUserProfileById = async (req, res) => {
 };
 
 export const isAuth = (req, res, next) => {
-    if (req.session && req.session.user) {
+    if (req.session && req.session.userId) {
         next();
     } else {
         res.redirect('/login?error=Acces denied: you have to log in.');

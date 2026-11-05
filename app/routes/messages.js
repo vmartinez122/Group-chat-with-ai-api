@@ -10,7 +10,7 @@ router.get('/:roomId', isAuth, async function(req, res) {
     console.log(req.session.user);
     const messages = await getRoomMessages(req, res);
     const room = await getRoom(req, res);
-    res.render('chat', {messages, room});
+    res.render('chat', {messages, room, user: req.session.userName});
 });
 
 // POST /messages/:roomId -> Guardar un nuevo mensaje en la sala

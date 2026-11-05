@@ -30,7 +30,7 @@
           <%
           let prev = null;
           for (const m of messages) {
-            const mine = m.UserName == 'Yo';
+            const mine = m.UserName === user;
             const startsGroup = m.UserName !== prev;
             prev = m.UserName;
           %>

@@ -4,16 +4,22 @@ import Room from '../models/rooms.js';
 export const getRooms = async (req, res) => {
   try {
     const chats = await Room.find({});
-    res.render('chat-list', {chats})
+    res.render('chat-list', {chats});
   } catch (error) {
+    //NO hay res
     console.log('Error al buscar las salas:'+ error);
   }
 };
 
 export const getRoom = async (req, res) => {
   try {
-    return await Room.findOne({_id: req.params.roomId});
+    const room = await Room.findOne({_id: req.params.roomId});
+    if (room){
+      return room;
+    }
+    return getRooms;
   } catch (error) {
+    //NO hay res
     console.log('Error al buscar la sala:'+ error);
   }
 };
@@ -30,7 +36,7 @@ export const createRoom = async (req, res) => {
     }
     const newRoom = new Room({
       RoomName: name,
-      Members: [req.session.user]
+      Members: [req.session.userName]
     });
     if (users){
       Members.push()
