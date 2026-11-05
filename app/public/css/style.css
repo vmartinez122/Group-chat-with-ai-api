@@ -1,3 +1,10 @@
+::before,
+::after{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 :root {
   --primary: #303030;
   --secondary: #3d3d3d;
@@ -8,9 +15,9 @@
 }
 
 body {
-  background: var(--peach);
-  padding: 50px;
+  background-color: var(--peach);
   font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  /*bs colors*/
 }
 
 a {
@@ -31,31 +38,6 @@ a {
   background-color: var(--orange-light);
 }
 
-.border-alt{
-  border-width: 3px;
-  border-color: var(--secondary);
-}
-.border-alt:hover{
-  border-color: var(--orange);
-}
-
-.form-control {
-  background:#FFEDE6; border:0;
-}
-
-.card {
-  border:0;
-  border-radius:2rem;
-}
-
-.card {
-  width: 90%;
-  max-width: 500px;
-  min-height: 300px;
-  border: none;
-  border-radius: 25px;
-}
-
 .border-alt {
   background: #f9521f;
   color: white;
@@ -67,9 +49,21 @@ a {
   color: white;
 }
 
-/*Chat*/
-.bubble {
-  background: var(--peach);
-  max-width: 80%;
-  overflow-wrap: anywhere;
+.form-control {
+  background:#FFEDE6;
+  border: 4px;
+}
+
+.card {
+  width: 90%;
+  max-width: 500px;
+  min-height: 300px;
+  border: 0;
+  border-radius:2rem;
+}
+
+.msg{
+  --bs-primary: (var(--orange-light));
+  --bs-primary-rgb: 248, 106, 50;
+  --bs-bg-body-secondary: var(--orange);
 }

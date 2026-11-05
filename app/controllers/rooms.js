@@ -22,20 +22,27 @@ export const getRoom = async (req, res) => {
 //TODO incomplete / needs review
 export const createRoom = async (req, res) => {
   try {
-    const { name, users } = req.params;
-    //const { UserID, UserName, Message: messageContent, Type } = req.body;
-    //Los valores son temporales
-    const newRoom = new Message({
+    const { name, users } = req.body;
+    console.log("Try createRoom:",name, users);
+    //No funcionaría con múltiples usuarios.
+    if (await Room.findOne({RoomName: name})){
+       res.redirect('/list?error=Room already exists.');
+    }
+    const newRoom = new Room({
       RoomName: name,
-      Members: []
+      Members: [req.session.user]
     });
-    for (let u of users){
-        newRoom.Members.push()
+    if (users){
+      Members.push()
+        for (let u of users){
+          newRoom.Members.push()
+      }
     }
     await newRoom.save();
     console.log("Sala creada:", newRoom);
-    res.redirect('/list/' + newRoom._id);
+    res.redirect('/messages/' + newRoom._id);
   } catch (error) {
+    res.redirect('/list?error=Could not create room.');
     console.log('Error al guardar la sala:'+ error)
   }
 };

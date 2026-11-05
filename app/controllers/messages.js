@@ -16,10 +16,13 @@ export const createRoomMessage = async (req, res) => {
     const { roomId } = req.params;
     //const { UserID, UserName, Message: messageContent, Type } = req.body;
     //Los valores son temporales
+    if (!req.body.messageContent.trim()){
+      return res.redirect('/messages/'+roomId)
+    }
     const newMessage = new Message({
       ChanelID: roomId,
       UserName: 'Yo',
-      Message:  req.body.messageContent,
+      Message:  req.body.messageContent.trim(),
       Type: 'human'
     });
     await newMessage.save();

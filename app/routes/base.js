@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'path';
 import { createUser, logUser, logout, getProfile, getEditProfile, updateProfile, getUserProfileById, isAuth } from "../controllers/users.js";
-import { getRooms } from "../controllers/rooms.js";
+import { getRooms, createRoom } from "../controllers/rooms.js";
 
 import os from 'os';
 
@@ -26,6 +26,8 @@ router.get('/register', function(req, res){
 router.post('/auth/register', createUser);
 
 router.get('/list', isAuth, getRooms);
+router.post('/list/add', isAuth, createRoom);
+
 
 router.post('/auth/logout', isAuth, logout);
 
