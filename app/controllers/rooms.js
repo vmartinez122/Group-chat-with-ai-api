@@ -10,6 +10,15 @@ export const getRooms = async (req, res) => {
   }
 };
 
+export const getRoom = async (req, res) => {
+  try {
+    return await Room.findOne({_id: req.params.roomId});
+  } catch (error) {
+    console.log('Error al buscar la sala:'+ error);
+  }
+};
+
+
 //TODO incomplete / needs review
 export const createRoom = async (req, res) => {
   try {

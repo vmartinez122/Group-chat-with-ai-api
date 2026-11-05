@@ -1,5 +1,6 @@
 import express from 'express';
 import { getRoomMessages, createRoomMessage } from '../controllers/messages.js';
+import { getRoom } from '../controllers/rooms.js';
 import { isAuth } from '../controllers/users.js';
 
 const router = express.Router();
@@ -8,7 +9,8 @@ const router = express.Router();
 router.get('/:roomId', isAuth, async function(req, res) {
     console.log(req.session.user);
     const messages = await getRoomMessages(req, res);
-    res.render('chat', {messages, roomId: req.params.roomId});
+    const room = await getRoom(req, res);
+    res.render('chat', {messages, room});
 });
 
 // POST /messages/:roomId -> Guardar un nuevo mensaje en la sala
