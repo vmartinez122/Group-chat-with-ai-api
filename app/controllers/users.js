@@ -26,29 +26,34 @@ export const logUser = async (req, res) => {
     if (req.session.banTime && req.session.banTime >= Date.now()){
         return res.redirect('/login?error=Too many attempts');
     }
-    if (req.session.num === undefined) req.session.num = 5;
+    if (req.session.attempt === undefined) req.session.attempt = 5;
     try {
         const search = await User.findOne({ email: req.body.email, password: req.body.password });
         if (!search || !req.body.email || !req.body.password) {
-            req.session.num--;
-            console.log(req.session.num);
-            if (req.session.num == 0) {
+            req.session.attempt--;
+            console.log(req.session.attempt);
+            if (req.session.attempt == 0) {
                 req.session.banTime = Date.now() + 5 * 60 * 1000;
-                req.session.num = 5;
+                req.session.attempt = 5;
                 return res.redirect('/login?error=Too many attempts');
             }
             if (!search) {
-                return res.redirect('/login?error=Invalid email or password. ' + req.session.num + " left");
+                return res.redirect('/login?error=Invalid email or password. ' + req.session.attempt + " left");
             }
         } else {
-            req.session.num = 5;
-            req.session.userId = search._id;
-            req.session.userName = search.username;
+            req.session.attempt = 5;
+            req.session.user = {
+                id: search._id,
+                name: search.username,
+                email: search.email,
+                avatar: search.avatar
+            };
             console.log("New Session:",req.session);
             return res.redirect("/list");
         }
     } catch (error) {
         console.log(error);
+        return res.redirect('/login?error=Something went wrong.');
     }
 };
 
@@ -60,7 +65,7 @@ export const logout = (req, res) => {
 
 
 export const getProfile = async (req, res) => {
-    const user = await User.findById(req.session.userId);
+    const user = await User.findById(req.session.user.id);
     if (!user) {
         return res.redirect('/login');
     }
@@ -68,7 +73,7 @@ export const getProfile = async (req, res) => {
 };
 
 export const getEditProfile = async (req, res) => {
-    const user = await User.findById(req.session.userId);
+    const user = await User.findById(req.session.user.id);
     if (!user) {
         return res.redirect('/login');
     }
@@ -76,7 +81,7 @@ export const getEditProfile = async (req, res) => {
 };
 
 export const updateProfile = async (req, res) => {
-    await User.findByIdAndUpdate(req.session.userId, {
+    await User.findByIdAndUpdate(req.session.user.id, {
         username: req.body.name,
         status: req.body.status
     });
@@ -100,7 +105,7 @@ export const getUserProfileById = async (req, res) => {
 };
 
 export const isAuth = (req, res, next) => {
-    if (req.session && req.session.userId) {
+    if (req.session?.user?.id) {
         next();
     } else {
         res.redirect('/login?error=Acces denied: you have to log in.');

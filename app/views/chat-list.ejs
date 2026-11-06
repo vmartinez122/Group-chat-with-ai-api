@@ -52,11 +52,18 @@
           <% } %>
         </nav>
         <% } %>
+        <% 
+          if (error){%>
+        <div class="alert alert-danger dis" role="alert" id="alert-login">
+          <%= error %>
+        </div>
+        <%}
+        %>
         <div class="d-flex m-3">
           <form method="post" action="/list/add">
-            <input class="m-3 form-control rounded-pill"  name="name" placeholder="Name">
+            <input class="m-3 form-control rounded-pill" name="name" placeholder="Name">
             <!-- Users debería enviar un array de objetos, con varios usuarios ya existentes -->
-            <input class="m-3 form-control rounded-pill"  name="users" placeholder="Users">
+            <input class="m-3 form-control rounded-pill" name="users" placeholder="Users">
             <input type="submit" class="btn rounded-pill border-alt" value="Add">
           </form>
         </div>
@@ -64,4 +71,5 @@
     </div>
   </div>
 </body>
+
 </html>

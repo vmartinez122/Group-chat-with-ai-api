@@ -30,7 +30,8 @@
           <%
           let prev = null;
           for (const m of messages) {
-            const mine = m.UserName === user;
+            //Message deberia guardar la user ID ya que username es variable.
+            const mine = m.UserName === user.name;
             const startsGroup = m.UserName !== prev;
             prev = m.UserName;
           %>

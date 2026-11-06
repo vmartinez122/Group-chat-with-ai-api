@@ -4,7 +4,7 @@ import Room from '../models/rooms.js';
 export const getRooms = async (req, res) => {
   try {
     const chats = await Room.find({});
-    res.render('chat-list', {chats});
+    res.render('chat-list', {chats, error: req.query.error});
   } catch (error) {
     //NO hay res
     console.log('Error al buscar las salas:'+ error);
@@ -36,7 +36,7 @@ export const createRoom = async (req, res) => {
     }
     const newRoom = new Room({
       RoomName: name,
-      Members: [req.session.userName]
+      Members: [req.session.user.name]
     });
     if (users){
       Members.push()
