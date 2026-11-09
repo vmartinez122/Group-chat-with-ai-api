@@ -52,3 +52,9 @@ export const createRoom = async (req, res) => {
     console.log('Error al guardar la sala:'+ error)
   }
 };
+
+const renderNew = (res, { name = '', members = [], error = null }) =>
+  res.render('chat-new', { name, members, error });
+
+const loadMembers = async ids =>
+  ids.length ? User.find({ _id: { $in: ids } }).select('_id UserName').lean() : [];

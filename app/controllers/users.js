@@ -104,6 +104,23 @@ export const getUserProfileById = async (req, res) => {
     }
 };
 
+export const getUserProfileByMail = async (req, res) => {
+    try {
+        const userMail = req.body.mail;
+        const user = await User.findOne(userMail);
+        if (!user) {
+            return res.redirect('/list/new?error=User doesn\'t exist.');
+        }
+        res.render('/list/new', {
+            name: req.body.name ?? '',
+            results: req.body.users + user._id,
+            error: req.query.error
+        });
+    } catch (error) {
+        res.redirect('/list/new');
+    }
+};
+
 export const isAuth = (req, res, next) => {
     if (req.session?.user?.id) {
         next();

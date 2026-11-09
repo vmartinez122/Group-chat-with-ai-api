@@ -1,6 +1,6 @@
 import express from 'express';
 import path from 'path';
-import { createUser, logUser, logout, getProfile, getEditProfile, updateProfile, getUserProfileById, isAuth } from "../controllers/users.js";
+import { createUser, logUser, logout, getProfile, getEditProfile, updateProfile, getUserProfileById, getUserProfileByMail, isAuth } from "../controllers/users.js";
 import { getRooms, createRoom } from "../controllers/rooms.js";
 
 import os from 'os';
@@ -27,7 +27,12 @@ router.post('/auth/register', createUser);
 
 router.get('/list', isAuth, getRooms);
 router.post('/list/add', isAuth, createRoom);
-
+router.get('/list/new', isAuth, async (req, res) => {
+    
+    let results = [];
+    getUserProfileByMail
+    res.render('chat-new', {name: "Chat name", results, error: req.query.error});
+});
 
 router.post('/auth/logout', isAuth, logout);
 
