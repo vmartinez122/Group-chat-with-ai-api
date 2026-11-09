@@ -47,6 +47,8 @@
         <footer class="border-top p-3">
           <form action="/messages/<%=roomId%>" id="chat" method="POST">
             <div class="input-group input-group-lg">
+              <label for="ia" class="align-self-center">IA</label>
+              <input class="ms-2 me-3" type="checkbox" name="ia" id="ia" value="ia">
               <input type="text" name="messageContent" id="message" class="form-control rounded-start-pill ps-4" aria-label="Message" placeholder="Message Jose" autocomplete="off" autofocus>
               <button type="submit" id="sendMsg" class="btn btn-dark rounded-end-pill px-4">Send</button>
             </div>

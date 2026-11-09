@@ -16,12 +16,21 @@ export const createRoomMessage = async (req, res) => {
     const { roomId } = req.params;
     //const { UserID, UserName, Message: messageContent, Type } = req.body;
     //Los valores son temporales
-    const newMessage = new Message({
-      ChanelID: roomId,
-      UserName: 'Yo',
-      Message:  req.body.messageContent,
-      Type: 'human'
-    });
+    if (req.body.ia){
+      const newMessage = new Message({
+        ChanelID: roomId,
+        UserName: 'Yo',
+        Message:  req.body.messageContent,
+        Type: 'AI'
+      });
+    }else{
+      const newMessage = new Message({
+        ChanelID: roomId,
+        UserName: 'Yo',
+        Message:  req.body.messageContent,
+        Type: 'human'
+      });
+    }
     await newMessage.save();
     console.log("Mensaje guardado:");
     console.log(newMessage);
