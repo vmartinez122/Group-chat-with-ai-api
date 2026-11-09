@@ -8,9 +8,12 @@ services:
     volumes:
       - ./app:/app
       - /app/node_modules
+    ports:
+      - "3000:3000"
+      - "2000:2000"
     deploy:
       mode: replicated
-      replicas: 2
+      replicas: 1
     environment:
       - MONGO_URI=mongodb://root:pass12345@mongodb:27017/chatai?authSource=admin
     depends_on:
