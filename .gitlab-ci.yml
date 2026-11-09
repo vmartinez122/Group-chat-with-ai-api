@@ -6,6 +6,7 @@ comprobar_aplicacion:
   stage: test
   image: node:20-alpine
   script:
+    - cd app
     - npm install
     - echo "Dependencias instaladas correctamente. La app no tiene errores fatales."
 
