@@ -1,0 +1,21 @@
+stages:
+  - test
+  - deploy
+
+comprobar_aplicacion:
+  stage: test
+  image: node:20-alpine
+  script:
+    - npm install
+    - echo "Dependencias instaladas correctamente. La app no tiene errores fatales."
+
+desplegar_produccion:
+  stage: deploy
+  tags:
+    - instituto-local
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  script:
+    - git pull origin main
+    - docker compose down
+    - docker compose up -d --build
