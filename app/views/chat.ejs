@@ -23,7 +23,7 @@
         <a href="/profile/:id" class="btn btn-outline-primary btn-sm rounded-pill px-3 flex-shrink-0">Profile</a>
       </header>
 
-        <div id="chatText" class="flex-grow-1 overflow-auto d-flex flex-column px-3 pb-3" role="log" aria-live="polite">
+        <div id="chatText" data-user="<%= user.name %>" class="flex-grow-1 overflow-auto d-flex flex-column px-3 pb-3" role="log" aria-live="polite">
           <% if (messages.length === 0) { %>
           <p class="text-body-secondary text-center my-auto">No messages yet.</p>
           <% } %>
@@ -36,7 +36,7 @@
             prev = m.UserName;
           %>
             <div class="row mx-0 chat-msg <%= startsGroup ? 'mt-3' : 'mt-1' %>"
-                data-timestamp="<%= new Date(m.Timestamp)%>">
+                data-timestamp="<%= new Date(m.Timestamp).toISOString()%>">
               <div class="col-9 <%= mine ? 'offset-3 text-end' : '' %>">
                 <div class="sender-name small text-body-secondary mb-1 px-2 <%= startsGroup ? '' : 'd-none' %>"><%= m.UserName %></div>
                 <span class="msg d-inline-block text-start text-break rounded-4 px-3 py-2 <%= mine ? 'text-bg-primary' : 'bg-body-secondary' %>"><%= m.Message %></span>
@@ -46,10 +46,10 @@
           <% } %>
         </div>
         <footer class="border-top p-3">
-          <form action="/messages/<%=room._id%>" method="POST">
+          <form id="chat" action="/messages/<%=room._id%>" method="POST">
             <div class="input-group input-group-lg">
-              <input type="text" name="messageContent" class="form-control rounded-start-pill ps-4" aria-label="Message" placeholder="Message <%=room.RoomName%>" autocomplete="off" autofocus>
-              <input type="submit" class="btn btn-dark rounded-end-pill px-4" value="Send">
+              <input id="message" type="text" name="messageContent" class="form-control rounded-start-pill ps-4" aria-label="Message" placeholder="Message <%=room.RoomName%>" autocomplete="off" autofocus>
+              <input id="sendMsg" type="submit" class="btn btn-dark rounded-end-pill px-4" value="Send">
             </div>
           </form>
         </footer>

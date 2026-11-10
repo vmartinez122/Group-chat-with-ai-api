@@ -4,8 +4,7 @@ let formChat = document.getElementById("chat");
 let message = document.getElementById("message");
 let submitButton = document.getElementById("sendMsg");
 
-const userName = "Yo";
-
+const userName = chatText.dataset.user;
 const mensajesMostrados = [];
 
 
@@ -17,6 +16,7 @@ submitButton.addEventListener("click", (e) => {
   }
 
   socket.emit("chatMessage", { userName: userName, texto: texto }, () => {
+    console.log('sending msg (socket)');
     formChat.submit();
   });
 });

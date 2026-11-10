@@ -29,6 +29,7 @@ io.on("connection", (socket) => {
       userName: data.userName,
       texto: data.texto,
     });
+    console.log('EMMITED');
     callback();   // avisamos al cliente de que ya lo hemos repartido
   });
 });
