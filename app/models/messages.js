@@ -6,9 +6,9 @@ const messageSchema = new mongoose.Schema({
     required: true,
     index: true
   },
-  UserName: {
-    type: String,
-    required: true
+  User: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User'
   },
   Message: {
     type: String,

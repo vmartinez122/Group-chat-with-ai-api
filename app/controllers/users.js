@@ -82,9 +82,10 @@ export const getEditProfile = async (req, res) => {
 
 export const updateProfile = async (req, res) => {
     await User.findByIdAndUpdate(req.session.user.id, {
-        username: req.body.name,
+        username: req.body.name.trim(),
         status: req.body.status
     });
+    req.session.user.name = req.body.name.trim(); //Actualiza el nombre guardado en sesión
     res.redirect('/profile');
 };
 

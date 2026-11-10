@@ -30,15 +30,16 @@
           <%
           let prev = null;
           for (const m of messages) {
-            //Message deberia guardar la user ID ya que username es variable.
-            const mine = m.UserName === user.name;
-            const startsGroup = m.UserName !== prev;
-            prev = m.UserName;
+            const senderId = m.User ? String(m.User._id) : m.Type;
+            const senderName = m.User ? m.User.username : (m.Type === 'AI' ? 'AI' : 'Deleted user');
+            const mine = senderId === String(user.id);
+            const startsGroup = senderId !== prev;
+            prev = senderId;
           %>
             <div class="row mx-0 chat-msg <%= startsGroup ? 'mt-3' : 'mt-1' %>"
                 data-timestamp="<%= new Date(m.Timestamp).toISOString()%>">
               <div class="col-9 <%= mine ? 'offset-3 text-end' : '' %>">
-                <div class="sender-name small text-body-secondary mb-1 px-2 <%= startsGroup ? '' : 'd-none' %>"><%= m.UserName %></div>
+                <div class="sender-name small text-body-secondary mb-1 px-2 <%= startsGroup ? '' : 'd-none' %>"><%= senderName %></div>
                 <span class="msg d-inline-block text-start text-break rounded-4 px-3 py-2 <%= mine ? 'text-bg-primary' : 'bg-body-secondary' %>"><%= m.Message %></span>
                 <span class="msg-time d-inline-block text-secondary small"></span>
               </div>

@@ -79,7 +79,7 @@ socket.on("chatMessage", (data) => {
 
   let burbuja = document.createElement("span");
   if (mine) {
-    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 text-bg-primary";
+    burbuja.className = "msg d-inline-block text-start text-break rounded-4 px-3 py-2 text-bg-primary";
   } else {
     burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 bg-body-secondary";
   }
