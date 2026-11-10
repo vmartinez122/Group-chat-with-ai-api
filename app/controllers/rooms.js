@@ -1,13 +1,13 @@
 import Room from '../models/rooms.js';
-//import mongoose from 'mongoose';
+import User from '../models/users.js';
 
 export const getRooms = async (req, res) => {
   try {
-    const chats = await Room.find({});
+    const chats = await Room.find({ Members: req.session.user.id });
     res.render('chat-list', {chats, error: req.query.error});
   } catch (error) {
-    //NO hay res
-    console.log('Error al buscar las salas:'+ error);
+    console.log('Error al buscar las salas: ' + error);
+    res.redirect('/list?error=Could not load rooms.');
   }
 };
 
@@ -19,42 +19,40 @@ export const getRoom = async (req, res) => {
     }
     return getRooms;
   } catch (error) {
-    //NO hay res
-    console.log('Error al buscar la sala:'+ error);
+    console.log('Error al buscar la sala: ' + err);
+    res.redirect('/list?error=Could not load room.');
   }
 };
 
 
 //TODO incomplete / needs review
 export const createRoom = async (req, res) => {
+  const name = String(req.body.name ?? '').trim();
+  const ids = [].concat(req.body.users ?? []);
+  let members = [];
   try {
-    const { name, users } = req.body;
-    console.log("Try createRoom:",name, users);
-    //No funcionaría con múltiples usuarios.
-    if (await Room.findOne({RoomName: name})){
-       res.redirect('/list?error=Room already exists.');
+    members = await User.find({ _id: { $in: ids } });
+
+    let error = null;
+    if (!name){
+      error = 'Give the chat a name.';
+    } else if (await Room.findOne({ RoomName: name })){
+      error = 'Room already exists.'
     }
+
+    if (error){
+      return res.render('chat-new', { name, members: members, error });
+    }
+
     const newRoom = new Room({
       RoomName: name,
-      Members: [req.session.user.name]
+      Members: [req.session.user.id, ...members.map(m => m._id)]
     });
-    if (users){
-      Members.push()
-        for (let u of users){
-          newRoom.Members.push()
-      }
-    }
     await newRoom.save();
     console.log("Sala creada:", newRoom);
     res.redirect('/messages/' + newRoom._id);
   } catch (error) {
-    res.redirect('/list?error=Could not create room.');
     console.log('Error al guardar la sala:'+ error)
+    return res.render('chat-new', { name, members: users, error: 'Could not create room.'});
   }
 };
-
-const renderNew = (res, { name = '', members = [], error = null }) =>
-  res.render('chat-new', { name, members, error });
-
-const loadMembers = async ids =>
-  ids.length ? User.find({ _id: { $in: ids } }).select('_id UserName').lean() : [];

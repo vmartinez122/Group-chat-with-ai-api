@@ -104,21 +104,31 @@ export const getUserProfileById = async (req, res) => {
     }
 };
 
-export const getUserProfileByMail = async (req, res) => {
+export const addUsersByMail = async (req, res) => {
+    const name = String(req.body.name ?? '').trim();
+    const ids = [].concat(req.body.users ?? []); //Lista de usuarios [].concat lo convierte a Array
+    let members = [];
+    let error = null;
+
     try {
-        const userMail = req.body.mail;
-        const user = await User.findOne(userMail);
+        members = await User.find({ _id: { $in: ids } });
+        const user = await User.findOne({email: req.body.mail});
         if (!user) {
-            return res.redirect('/list/new?error=User doesn\'t exist.');
+            error = "User doesn't exist.";
+        } else if (String(user._id) === req.session.user.id){
+            error = "You're already in the chat.";
+        } else if (members.some(m => String(m._id) === String(user._id))){
+            error = "User already added";
+        } else {
+            console.log('Nuevo miembro: ' + user.username);
+            members.push(user);
+            console.log('Lista miembros: ' + members.map(n => n.username));
         }
-        res.render('/list/new', {
-            name: req.body.name ?? '',
-            results: req.body.users + user._id,
-            error: req.query.error
-        });
     } catch (error) {
-        res.redirect('/list/new');
+        console.log('Error al buscar usuario: ' + error);
+        error = 'Something went wrong.';
     }
+    res.render('chat-new', { name, members, error });
 };
 
 export const isAuth = (req, res, next) => {

@@ -22,7 +22,7 @@ export const createRoomMessage = async (req, res) => {
     console.log(req.session);
     const newMessage = new Message({
       ChanelID: roomId,
-      UserName: req.session.userName,
+      UserName: req.session.user.name,
       Message:  req.body.messageContent.trim(),
       Type: 'human'
     });
