@@ -2,14 +2,14 @@ const socket = io("http://localhost:2000");
 let chatText = document.getElementById("chatText");
 let formChat = document.getElementById("chat");
 let message = document.getElementById("message");
-let submiteButton = document.getElementById("sendMsg");
+let submitButton = document.getElementById("sendMsg");
 
 const userName = "Yo";
 
 const mensajesMostrados = [];
 
 
-submiteButton.addEventListener("click", (e) => {
+submitButton.addEventListener("click", (e) => {
   e.preventDefault();
   const texto = message.value;
   if (texto === "") {
