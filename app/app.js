@@ -1,7 +1,9 @@
+import 'dotenv/config';
 import express from 'express';
 import baseRouter from './routes/base.js';
 import sessions from 'express-session';
 import messagesRouter from './routes/messages.js';
+import groqRouter from './routes/groq.js';
 import { connectDB } from './db.js';
 import './io.js';
 
@@ -29,6 +31,7 @@ app.use(sessions({
 //Definimos el comportamiento de http://localhost/
 app.use('/', baseRouter);
 app.use('/messages', messagesRouter);
+app.use('/groq', groqRouter);
 
 //Conectamos con la base de datos
 connectDB();
