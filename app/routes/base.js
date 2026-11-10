@@ -4,6 +4,7 @@ import { createUser, logUser, logout, getProfile, getEditProfile, updateProfile,
 import { getRooms, createRoom } from "../controllers/rooms.js";
 
 import os from 'os';
+import mongoose from 'mongoose';
 
 const router = express.Router();
 
@@ -37,5 +38,21 @@ router.get('/profile/conf', isAuth, getEditProfile);
 router.post('/profile/conf', isAuth, updateProfile);
 
 router.get('/profile/:id', isAuth, getUserProfileById);
+
+router.get('/health', (req, res) => {
+  const dbStatus = mongoose.connection.readyState;
+  
+  if (dbStatus === 1) {
+      res.status(200).json({ 
+          status: 'ok', 
+          database: 'conectada' 
+      });
+  } else {
+      res.status(500).json({ 
+          status: 'error', 
+          database: 'desconectada' 
+      });
+  }
+});
 
 export default router;

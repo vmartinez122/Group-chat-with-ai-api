@@ -3,7 +3,7 @@ import baseRouter from './routes/base.js';
 import sessions from 'express-session';
 import messagesRouter from './routes/messages.js';
 import { connectDB } from './db.js';
-
+import './io.js';
 
 //creamos una aplicación de tipo "express"
 const app = express();
