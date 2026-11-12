@@ -15,11 +15,7 @@ submiteButton.addEventListener("click", (e) => {
   if (texto === "") {
     return;
   }
-  console.log("Test");
-  socket.emit("chatMessage", { 
-      userName: userName,
-      texto: texto
-    }, () => {
+  socket.emit("chatMessage", { userName: userName, texto: texto,ia: document.getElementById("ia").checked}, () => {
     formChat.submit();
   });
 });
@@ -28,6 +24,15 @@ submiteButton.addEventListener("click", (e) => {
 socket.on("chatMessage", (data) => {
 
   let yaMostrado = false;
+  
+  if (data.ia) {
+    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 bubble-ai";
+  } else if (mine) {
+    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 text-bg-primary";
+  } else {
+    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 bg-body-secondary";
+  }
+
   for (let i = 0; i < mensajesMostrados.length; i++) {
     if (mensajesMostrados[i] === data.id) {
       yaMostrado = true;
@@ -47,9 +52,10 @@ socket.on("chatMessage", (data) => {
   if (data.userName === userName) {
     mine = true;
   }
-
+  
   let nombres = chatText.getElementsByClassName("sender-name");
   let ultimo = null;
+  
   if (nombres.length > 0) {
     ultimo = nombres[nombres.length - 1].textContent.trim();
   }
@@ -78,7 +84,9 @@ socket.on("chatMessage", (data) => {
   } else {
     nombre.className = "sender-name small text-body-secondary mb-1 px-2 d-none";
   }
+
   nombre.textContent = data.userName;
+
 
   let burbuja = document.createElement("span");
   if (mine) {

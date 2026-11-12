@@ -1,4 +1,6 @@
 import Message from '../models/messages.js';
+import { consultarGroq } from './../groq.js';
+
 
 // Leer todos los mensajes de una sala determinada
 export const getRoomMessages = async (req, res) => {
@@ -16,11 +18,16 @@ export const createRoomMessage = async (req, res) => {
     const { roomId } = req.params;
     //const { UserID, UserName, Message: messageContent, Type } = req.body;
     //Los valores son temporales
-    const type = req.body.ia ? 'IA' : 'human';
+    let type = 'human';
+    let content = req.body.messageContent;
+    if (req.body.ia){
+      type = 'AI';
+      content = await consultarGroq(req.body.messageContent);
+    }
     const newMessage = new Message({
       ChanelID: roomId,
       UserName: 'Yo',
-      Message:  req.body.messageContent,
+      Message: content,
       Type: type
     });
     await newMessage.save();

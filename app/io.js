@@ -33,6 +33,7 @@ io.on("connection", (socket) => {
       id: contador,
       userName: data.userName,
       texto: respuesta,
+      ia: data.ia
     });
     callback();   // avisamos al cliente de que ya lo hemos repartido
   });

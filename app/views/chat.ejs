@@ -38,7 +38,7 @@
                 data-timestamp="<%= new Date(m.Timestamp)%>">
               <div class="col-9 <%= mine ? 'offset-3 text-end' : '' %>">
                 <div class="sender-name small text-body-secondary mb-1 px-2 <%= startsGroup ? '' : 'd-none' %>"><%= m.UserName %></div>
-                <span class="d-inline-block text-start text-break rounded-4 px-3 py-2 <%= mine ? 'text-bg-primary' : 'bg-body-secondary' %>"><%= m.Message %></span>
+                <span class="d-inline-block text-start text-break rounded-4 px-3 py-2 <%= m.Type === 'AI' ? 'bubble-ai' : (mine ? 'text-bg-primary' : 'bg-body-secondary') %>"><%= m.Message %></span>
                 <span class="msg-time d-inline-block text-secondary small"></span>
               </div>
             </div>
