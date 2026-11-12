@@ -15,8 +15,11 @@ submiteButton.addEventListener("click", (e) => {
   if (texto === "") {
     return;
   }
-
-  socket.emit("chatMessage", { userName: userName, texto: texto }, () => {
+  console.log("Test");
+  socket.emit("chatMessage", { 
+      userName: userName,
+      texto: texto
+    }, () => {
     formChat.submit();
   });
 });
