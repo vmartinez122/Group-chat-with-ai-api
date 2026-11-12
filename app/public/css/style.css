@@ -67,3 +67,8 @@ a {
   --bs-primary-rgb: 248, 106, 50;
   --bs-bg-body-secondary: var(--orange);
 }
+
+.bubble-ai {
+  background-color: #0d6efd;
+  color: white;
+}

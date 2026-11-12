@@ -31,7 +31,7 @@
           let prev = null;
           for (const m of messages) {
             const senderId = m.User ? String(m.User._id) : m.Type;
-            const senderName = m.User ? m.User.username : (m.Type === 'AI' ? 'AI' : 'Deleted user');
+            const senderName = m.User ? m.User.username : 'Deleted user';
             const mine = senderId === String(user.id);
             const startsGroup = senderId !== prev;
             prev = senderId;
@@ -40,7 +40,7 @@
                 data-timestamp="<%= new Date(m.Timestamp).toISOString()%>">
               <div class="col-9 <%= mine ? 'offset-3 text-end' : '' %>">
                 <div class="sender-name small text-body-secondary mb-1 px-2 <%= startsGroup ? '' : 'd-none' %>"><%= senderName %></div>
-                <span class="msg d-inline-block text-start text-break rounded-4 px-3 py-2 <%= mine ? 'text-bg-primary' : 'bg-body-secondary' %>"><%= m.Message %></span>
+                <span class="msg d-inline-block text-start text-break rounded-4 px-3 py-2 <%= m.Type === 'AI' ? 'bubble-ai' : (mine ? 'text-bg-primary' : 'bg-body-secondary') %>"><%= m.Message %></span>
                 <span class="msg-time d-inline-block text-secondary small"></span>
               </div>
             </div>
@@ -49,6 +49,8 @@
         <footer class="border-top p-3">
           <form id="chat" action="/messages/<%=room._id%>" method="POST">
             <div class="input-group input-group-lg">
+              <label for="ia" class="align-self-center">IA</label>
+              <input class="ms-2 me-3" type="checkbox" name="ia" id="ia" value="ia">
               <input id="message" type="text" name="messageContent" class="form-control rounded-start-pill ps-4" aria-label="Message" placeholder="Message <%=room.RoomName%>" autocomplete="off" autofocus>
               <button id="sendMsg" type="submit" class="btn btn-dark rounded-end-pill px-4 d-inline-flex align-items-center gap-2">
                 <svg width="25" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
