@@ -24,10 +24,16 @@ io.on("connection", (socket) => {
   socket.on("chatMessage", (data, callback) => {
     contador++;
     console.log("Mensaje recibido:", data.texto);
+
+    //let respuesta = (data.ia == "checked") ? await consultarGroq(data.texto):data.texto;
+    
+    let respuesta = "test1";
+
     io.emit("chatMessage", {
       id: contador,
       userName: data.userName,
-      texto: data.texto,
+      texto: respuesta,
+      ia: data.ia
     });
     callback();   // avisamos al cliente de que ya lo hemos repartido
   });
