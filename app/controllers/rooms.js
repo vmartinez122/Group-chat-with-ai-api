@@ -37,7 +37,9 @@ export const createRoom = async (req, res) => {
     if (!name){
       error = 'Give the chat a name.';
     } else if (await Room.findOne({ RoomName: name })){
-      error = 'Room already exists.'
+      error = 'Chat already exists.'
+    } else if (members.length < 1) {
+      error = "Please add another user.";
     }
 
     if (error){

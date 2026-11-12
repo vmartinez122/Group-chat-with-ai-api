@@ -1,7 +1,5 @@
 import express from 'express';
-import path from 'path';
-import { createUser, logUser, logout, getProfile, getEditProfile, updateProfile, getUserProfileById, addUsersByMail, isAuth } from "../controllers/users.js";
-import { getRooms, createRoom } from "../controllers/rooms.js";
+import { createUser, logUser, logout, getProfile, getEditProfile, updateProfile, getUserProfileById, isAuth } from "../controllers/users.js";
 
 import os from 'os';
 import mongoose from 'mongoose';
@@ -25,11 +23,6 @@ router.get('/register', function(req, res){
 });
   
 router.post('/auth/register', createUser);
-
-router.get('/list', isAuth, getRooms);
-router.post('/list/add', isAuth, createRoom);
-router.get('/list/new', isAuth, (req, res) => res.render('chat-new', {name: '', members: [], error: null}));
-router.post('/list/new/add-user', isAuth, addUsersByMail);
 
 router.post('/auth/logout', isAuth, logout);
 

@@ -50,7 +50,12 @@
           <form id="chat" action="/messages/<%=room._id%>" method="POST">
             <div class="input-group input-group-lg">
               <input id="message" type="text" name="messageContent" class="form-control rounded-start-pill ps-4" aria-label="Message" placeholder="Message <%=room.RoomName%>" autocomplete="off" autofocus>
-              <input id="sendMsg" type="submit" class="btn btn-dark rounded-end-pill px-4" value="Send">
+              <button id="sendMsg" type="submit" class="btn btn-dark rounded-end-pill px-4 d-inline-flex align-items-center gap-2">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11.5 12H5.4L4 4.5L20 12L4 19.5L5.4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Send
+              </button>
             </div>
           </form>
         </footer>

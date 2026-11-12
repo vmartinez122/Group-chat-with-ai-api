@@ -1,9 +1,9 @@
 import express from 'express';
-import baseRouter from './routes/base.js';
 import sessions from 'express-session';
+import baseRouter from './routes/base.js';
 import messagesRouter from './routes/messages.js';
+import roomsRouter from './routes/rooms.js';
 import { connectDB } from './db.js';
-import './io.js';
 
 //creamos una aplicación de tipo "express"
 const app = express();
@@ -26,9 +26,11 @@ app.use(sessions({
     secure: false 
   }
 }));
+
 //Definimos el comportamiento de http://localhost/
 app.use('/', baseRouter);
 app.use('/messages', messagesRouter);
+app.use('/list', roomsRouter);
 
 //Conectamos con la base de datos
 connectDB();

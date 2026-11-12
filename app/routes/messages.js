@@ -16,7 +16,6 @@ router.get('/:roomId', isAuth, async function(req, res) {
     } catch (error) {
         res.redirect('/list?error=Something went wrong.');
     }
-
 });
 
 // POST /messages/:roomId -> Guardar un nuevo mensaje en la sala
