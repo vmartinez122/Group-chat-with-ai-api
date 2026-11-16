@@ -39,7 +39,6 @@ function render() {
         prevDay = dayKey;
         }
     }
-    log.scrollTop = log.scrollHeight;
 }
 
 document.addEventListener('DOMContentLoaded', render);
