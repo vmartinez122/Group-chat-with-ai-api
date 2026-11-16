@@ -8,7 +8,7 @@ const userName = chatText.dataset.user;
 const mensajesMostrados = [];
 
 
-submitButton.addEventListener("click", (e) => {
+formChat.addEventListener("submit", (e) => {
   e.preventDefault();
   const texto = message.value;
   if (texto === "") {

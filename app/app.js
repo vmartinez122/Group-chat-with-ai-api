@@ -6,6 +6,7 @@ import messagesRouter from './routes/messages.js';
 import roomsRouter from './routes/rooms.js';
 import groqRouter from './routes/groq.js';
 import { connectDB } from './db.js';
+import './io.js';
 
 //creamos una aplicación de tipo "express"
 const app = express();
