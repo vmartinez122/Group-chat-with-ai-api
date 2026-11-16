@@ -35,6 +35,7 @@ io.on("connection", (socket) => {
       texto: respuesta,
       ia: data.ia
     });
+    console.log('EMMITED');
     callback();   // avisamos al cliente de que ya lo hemos repartido
   });
 });

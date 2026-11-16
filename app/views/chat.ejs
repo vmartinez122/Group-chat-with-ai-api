@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chat with Jose</title>
+  <title><%= room.RoomName %></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="/css/chat.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
 </head>
 
 <body class="bg-peach-light">
@@ -17,40 +17,48 @@
         <header class="d-flex align-items-center gap-3 p-3 border-bottom">
         <a href="/list" class="link-secondary link-underline link-underline-opacity-0 flex-shrink-0">&lsaquo; Chats</a>
         <svg width="40" height="40" viewBox="0 0 48 48" role="img" class="rounded-circle flex-shrink-0 text-bg-danger">
-          <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="600" fill="currentColor"><%= "Jose".charAt(0).toUpperCase() %></text>
+          <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="600" fill="currentColor"><%= room.RoomName.charAt(0).toUpperCase() %></text>
         </svg>
-        <h1 class="h5 fw-semibold mb-0 text-truncate flex-grow-1" style="min-width: 0;">Jose</h1>
+        <h1 class="h5 fw-semibold mb-0 text-truncate flex-grow-1" style="min-width: 0;"><%=room.RoomName%></h1>
         <a href="/profile/:id" class="btn btn-outline-primary btn-sm rounded-pill px-3 flex-shrink-0">Profile</a>
       </header>
 
-        <div id="chatText" class="flex-grow-1 overflow-auto d-flex flex-column px-3 pb-3" role="log" aria-live="polite">
+        <div id="chatText" data-user="<%= user.name %>" class="flex-grow-1 overflow-auto d-flex flex-column px-3 pb-3" role="log" aria-live="polite">
           <% if (messages.length === 0) { %>
-          <p class="text-body-secondary text-center my-auto">No messages yet. Say hello to Jose.</p>
+          <p class="text-body-secondary text-center my-auto">No messages yet.</p>
           <% } %>
           <%
           let prev = null;
           for (const m of messages) {
-            const mine = m.UserName == 'Yo';
-            const startsGroup = m.UserName !== prev;
-            prev = m.UserName;
+            const isAI = m.Type === 'AI';
+            const senderId = isAI ? 'AI' : (m.User ? String(m.User._id) : 'deleted');
+            const senderName =  isAI ? 'IA' : (m.User?.username ?? 'Deleted user');
+            const mine = !isAI && senderId === String(user.id);
+            const startsGroup = senderId !== prev;
+            prev = senderId;
           %>
             <div class="row mx-0 chat-msg <%= startsGroup ? 'mt-3' : 'mt-1' %>"
-                data-timestamp="<%= new Date(m.Timestamp)%>">
+                data-timestamp="<%= new Date(m.Timestamp).toISOString()%>">
               <div class="col-9 <%= mine ? 'offset-3 text-end' : '' %>">
-                <div class="sender-name small text-body-secondary mb-1 px-2 <%= startsGroup ? '' : 'd-none' %>"><%= m.UserName %></div>
-                <span class="d-inline-block text-start text-break rounded-4 px-3 py-2 <%= m.Type === 'AI' ? 'bubble-ai' : (mine ? 'text-bg-primary' : 'bg-body-secondary') %>"><%= m.Message %></span>
+                <div class="sender-name small text-body-secondary mb-1 px-2 <%= startsGroup ? '' : 'd-none' %>"><%= senderName %></div>
+                <span class="msg d-inline-block text-start text-break rounded-4 px-3 py-2 <%= m.Type === 'AI' ? 'bubble-ai' : (mine ? 'text-bg-primary' : 'bg-body-secondary') %>"><%= m.Message %></span>
                 <span class="msg-time d-inline-block text-secondary small"></span>
               </div>
             </div>
           <% } %>
         </div>
         <footer class="border-top p-3">
-          <form action="/messages/<%=roomId%>" id="chat" method="POST">
+          <form id="chat" action="/messages/<%=room._id%>" method="POST">
             <div class="input-group input-group-lg">
               <label for="ia" class="align-self-center">IA</label>
               <input class="ms-2 me-3" type="checkbox" name="ia" id="ia" value="ia">
-              <input type="text" name="messageContent" id="message" class="form-control rounded-start-pill ps-4" aria-label="Message" placeholder="Message Jose" autocomplete="off" autofocus>
-              <button type="submit" id="sendMsg" class="btn btn-dark rounded-end-pill px-4">Send</button>
+              <input id="message" type="text" name="messageContent" class="form-control rounded-start-pill ps-4" aria-label="Message" placeholder="Message <%=room.RoomName%>" autocomplete="off" autofocus>
+              <button id="sendMsg" type="submit" class="btn btn-dark rounded-end-pill px-4 d-inline-flex align-items-center gap-2">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11.5 12H5.4L4 4.5L20 12L4 19.5L5.4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Send
+              </button>
             </div>
           </form>
         </footer>
