@@ -26,6 +26,7 @@ export const createRoomMessage = async (req, res) => {
       Type: "human"
     });
     if (req.body.ia){
+      newMessage.User = null;
       newMessage.Type = 'AI';
       newMessage.Message = await consultarGroq(req.body.messageContent);
     }

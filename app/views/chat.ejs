@@ -30,9 +30,10 @@
           <%
           let prev = null;
           for (const m of messages) {
-            const senderId = m.User ? String(m.User._id) : m.Type;
-            const senderName = m.User ? m.User.username : 'Deleted user';
-            const mine = senderId === String(user.id);
+            const isAI = m.Type === 'AI';
+            const senderId = isAI ? 'AI' : (m.User ? String(m.User._id) : 'deleted');
+            const senderName =  isAI ? 'IA' : (m.User?.username ?? 'Deleted user');
+            const mine = !isAI && senderId === String(user.id);
             const startsGroup = senderId !== prev;
             prev = senderId;
           %>
