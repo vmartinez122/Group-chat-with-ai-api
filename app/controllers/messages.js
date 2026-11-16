@@ -6,9 +6,9 @@ export const getRoomMessages = async (req, res) => {
   try {
     const { roomId } = req.params;
     return await Message.find({ ChanelID: roomId }).sort({ Timestamp: 1 }).populate('User', 'username');
-    
   } catch (error) {
-    console.log('Error al guardar mensaje:'+ error);
+    console.log('Error al mostrar los mensajes:'+ error);
+    res.redirect('/list?error=Error loading messages.');
   }
 };
 
@@ -25,16 +25,39 @@ export const createRoomMessage = async (req, res) => {
       Message: req.body.messageContent.trim(),
       Type: "human"
     });
-    if (req.body.ia){
-      newMessage.User = null;
-      newMessage.Type = 'AI';
-      newMessage.Message = await consultarGroq(req.body.messageContent);
-    }
     await newMessage.save();
-    console.log("Mensaje guardado:");
-    console.log(newMessage);
+
+    if (req.body.ia){
+      const aiMessage = new Message({
+        ChanelID: roomId,
+        User: null,
+        Type: 'AI',
+      });
+           
+      const messageHistory = await Message.find({ ChanelID: roomId })
+      .select('Message Type')
+      .sort({ Timestamp: -1 })
+      .limit(10)            // Solo los 10 últimos mensajes
+      .populate('User', 'username')
+      .lean(); //Lean devuelve objetos JS en vez de documentos Mongoose
+
+      //Formateamos el mensaje para que sea más legible para nuestra API.
+      const context = messageHistory
+        .reverse()            // Lo revertimos a orden cronológico
+        .map(m => `${m.Type === 'AI' ? 'IA' : m.User.username ?? 'User'}: ${m.Message}`)
+        .join('\n');
+
+      const prompt = `Responde en español (si no se indica lo contrario) al siguiente mensaje.
+        Este es el contexto de nuestra conversación:
+        ${context}
+        El mensaje es el siguiente: ${req.body.messageContent}`;
+      aiMessage.Message = (await consultarGroq(prompt));
+      if (aiMessage.Messageº) return res.redirect('/list?error=Invalid response from AI.');
+      await aiMessage.save();
+    }
     res.redirect('/messages/'+roomId);
   } catch (error) {
-    console.log('Error al guardar mensaje:'+ error)
+    console.log('Error al enviar el mensaje:'+ error);
+    res.redirect('/list?error=Error sending the message.');
   }
 };
