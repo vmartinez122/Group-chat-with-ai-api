@@ -14,10 +14,6 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String
   },
-  avatar: {
-    type: String,
-    default: ''
-  },
   status: {
     type: String,
     default: 'Disponible'
