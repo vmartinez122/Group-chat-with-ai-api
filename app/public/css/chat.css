@@ -14,3 +14,8 @@
 .bg-peach-light{
     background-color: var(--peach);
 }
+
+.bubble-ai {
+  background-color: #0d6efd;
+  color: white;
+}
