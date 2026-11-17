@@ -15,9 +15,14 @@ formChat.addEventListener("submit", (e) => {
   const texto = message.value;
   if (texto === "") return;
 
+  const body = new URLSearchParams(new FormData(formChat));
+  
   socket.emit("chatMessage",
     { userName: userName, texto: texto,ia: iaCheckbox.checked },
-    () => formChat.submit());
+    async () => {
+      await fetch(formChat.action, { method: "POST", body }); //Para enviar el contenido a la IA
+      message.value = ""; //Limpia la chat box
+    });
 });
 
 socket.on("chatMessage", (data) => {
