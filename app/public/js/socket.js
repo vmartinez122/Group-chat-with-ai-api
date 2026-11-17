@@ -19,17 +19,13 @@ formChat.addEventListener("submit", (e) => {
   });
 });
 
-
 socket.on("chatMessage", (data) => {
 
   let yaMostrado = false;
-  
-  if (data.ia) {
-    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 bubble-ai";
-  } else if (mine) {
-    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 text-bg-primary";
-  } else {
-    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 bg-body-secondary";
+  let mine = false;
+
+  if (data.userName === userName) {
+    mine = true;
   }
 
   for (let i = 0; i < mensajesMostrados.length; i++) {
@@ -47,11 +43,6 @@ socket.on("chatMessage", (data) => {
     parrafos[0].remove();
   }
 
-  let mine = false;
-  if (data.userName === userName) {
-    mine = true;
-  }
-  
   let nombres = chatText.getElementsByClassName("sender-name");
   let ultimo = null;
   
@@ -86,7 +77,6 @@ socket.on("chatMessage", (data) => {
 
   nombre.textContent = data.userName;
 
-
   let burbuja = document.createElement("span");
   if (mine) {
     burbuja.className = "msg d-inline-block text-start text-break rounded-4 px-3 py-2 text-bg-primary";
@@ -94,6 +84,15 @@ socket.on("chatMessage", (data) => {
     burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 bg-body-secondary";
   }
   burbuja.textContent = data.texto;
+  
+  if (data.ia) {
+    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 bubble-ai";
+  } else if (mine) {
+    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 text-bg-primary";
+  } else {
+    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 bg-body-secondary";
+  }
+
 
   let ahora = new Date();
   let horas = ahora.getHours();

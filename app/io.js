@@ -27,7 +27,7 @@ io.on("connection", (socket) => {
 
     //let respuesta = (data.ia == "checked") ? await consultarGroq(data.texto):data.texto;
     
-    let respuesta = "test1";
+    let respuesta = data.texto;
 
     io.emit("chatMessage", {
       id: contador,
