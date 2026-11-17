@@ -196,3 +196,17 @@ export const removeMemberFromGroup = async (req, res) => {
         res.redirect(`/messages/${roomId}/manage?error=Something went wrong.`);
     }
 };
+
+export const updateGroupName = async (req, res) => {
+    const roomId = req.params.roomId;
+    const newName = String(req.body.roomName ?? '').trim();
+    if (!newName) {
+        return res.redirect(`/messages/${roomId}/manage?error=Group name cannot be empty.`);
+    }
+    try {
+        await Room.findByIdAndUpdate(roomId, { RoomName: newName });
+        res.redirect(`/messages/${roomId}/manage`);
+    } catch (error) {
+        res.redirect(`/messages/${roomId}/manage?error=Something went wrong.`);
+    }
+};
