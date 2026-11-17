@@ -1,4 +1,5 @@
 import User from '../models/users.js';
+import Room from '../models/rooms.js';
 import mongoose from 'mongoose';
 
 export const createUser = async (req, res) => {
@@ -137,5 +138,54 @@ export const isAuth = (req, res, next) => {
         next();
     } else {
         res.redirect('/login?error=Acces denied: you have to log in.');
+    }
+};
+
+export const getManageGroup = async (req, res) => {
+    try {
+        const room = await Room.findById(req.params.roomId).populate('Members');
+        if (!room) return res.redirect('/list');
+        res.render('manageGroup', {
+            room: room,
+            user: req.session.user,
+            error: req.query.error
+        });
+    } catch (error) {
+        res.redirect('/list');
+    }
+};
+
+export const addMemberToGroup = async (req, res) => {
+    const roomId = req.params.roomId;
+    try {
+        const room = await Room.findById(roomId);
+        const user = await User.findOne({ email: req.body.mail });
+        if (!user) {
+            return res.redirect(`/messages/${roomId}/manage?error=User doesn't exist.`);
+        }
+        if (room.Members.includes(user._id)) {
+            return res.redirect(`/messages/${roomId}/manage?error=User already in the group.`);
+        }
+        room.Members.push(user._id);
+        await room.save();
+        res.redirect(`/messages/${roomId}/manage`);
+    } catch (error) {
+        res.redirect(`/messages/${roomId}/manage?error=Something went wrong.`);
+    }
+};
+
+export const removeMemberFromGroup = async (req, res) => {
+    const roomId = req.params.roomId;
+    const userId = req.body.userId;
+    try {
+        const room = await Room.findById(roomId);
+        room.Members = room.Members.filter(id => String(id) !== String(userId));
+        await room.save();
+        if (String(userId) === String(req.session.user.id)) {
+            return res.redirect('/list');
+        }
+        res.redirect(`/messages/${roomId}/manage`);
+    } catch (error) {
+        res.redirect(`/messages/${roomId}/manage?error=Something went wrong.`);
     }
 };

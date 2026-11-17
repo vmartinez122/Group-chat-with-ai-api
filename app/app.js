@@ -45,11 +45,11 @@ app.listen(3000, function () {
 
 // 404: no route matched
 app.use((req, res) => {
-  res.status(404).redirect('login/?error=404 page not found.'); // or res.status(404).send('Page not found')
+  res.status(404).redirect('/login?error=404 page not found.'); // or res.status(404).send('Page not found')
 });
 
 // Error handler: 4 arguments is what marks it as an error handler
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(500).redirect('login/?error=Internal server error');
+  res.status(500).redirect('/login?error=Internal server error');
 });
