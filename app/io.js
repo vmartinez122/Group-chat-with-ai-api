@@ -10,7 +10,7 @@ webServer.listen(socketPort, (err, res) => {
   else console.log(`Server is running on port ${socketPort}`);
 });
 
-const io = new Server(webServer, {
+export const io = new Server(webServer, {
   cors: {
     origin: ["http://localhost:8080", "http://localhost:3000"],
   },
@@ -23,19 +23,12 @@ io.on("connection", (socket) => {
 
   socket.on("chatMessage", (data, callback) => {
     contador++;
-    console.log("Mensaje recibido:", data.texto);
-
-    //let respuesta = (data.ia == "checked") ? await consultarGroq(data.texto):data.texto;
-    
-    let respuesta = data.texto;
 
     io.emit("chatMessage", {
       id: contador,
       userName: data.userName,
-      texto: respuesta,
-      ia: data.ia
+      texto: data.texto,
     });
-    console.log('EMMITED');
     callback();   // avisamos al cliente de que ya lo hemos repartido
   });
 });

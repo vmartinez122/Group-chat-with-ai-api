@@ -20,8 +20,13 @@ formChat.addEventListener("submit", (e) => {
   socket.emit("chatMessage",
     { userName: userName, texto: texto,ia: iaCheckbox.checked },
     async () => {
-      await fetch(formChat.action, { method: "POST", body }); //Para enviar el contenido a la IA
+    try {
       message.value = ""; //Limpia la chat box
+      const res = await fetch(formChat.action, { method: "POST", body }); //Para enviar el contenido a la IA sin recargar la página
+      if (res.redirected) window.location.href = res.url; //Redirección de errores
+    } catch {
+      window.location.href = "/list?error=Error sending the message.";
+    }
     });
 });
 
