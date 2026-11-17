@@ -1,6 +1,7 @@
 import User from '../models/users.js';
 import Room from '../models/rooms.js';
 import mongoose from 'mongoose';
+import Message from '../models/messages.js';
 
 export const createUser = async (req, res) => {
     let username = req.body.name;
@@ -179,7 +180,13 @@ export const removeMemberFromGroup = async (req, res) => {
     const userId = req.body.userId;
     try {
         const room = await Room.findById(roomId);
+        if (!room) return res.redirect('/list');
         room.Members = room.Members.filter(id => String(id) !== String(userId));
+        if (room.Members.length === 0) {
+            await Message.deleteMany({ ChanelID: roomId });
+            await Room.findByIdAndDelete(roomId);
+            return res.redirect('/list');
+        }
         await room.save();
         if (String(userId) === String(req.session.user.id)) {
             return res.redirect('/list');
