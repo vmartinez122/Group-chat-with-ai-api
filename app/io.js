@@ -12,7 +12,7 @@ webServer.listen(socketPort, (err, res) => {
 
 export const io = new Server(webServer, {
   cors: {
-    origin: ["http://localhost:8080", "http://localhost:3000"],
+    origin: ["http://localhost:8088", "http://localhost:3000"],
   },
 });
 
