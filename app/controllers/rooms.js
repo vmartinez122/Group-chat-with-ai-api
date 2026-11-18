@@ -25,35 +25,23 @@ export const getRoom = async (req, res) => {
 };
 
 
-//TODO incomplete / needs review
 export const createRoom = async (req, res) => {
   const name = String(req.body.name ?? '').trim();
-  const ids = [].concat(req.body.users ?? []);
-  let members = [];
 
   try {
-    members = await User.find({ _id: { $in: ids } });
-
-    let error = null;
     if (!name) {
-      error = 'Give the chat a name.';
-    } else if (members.length < 1) {
-      error = "Please add another user.";
-    }
-
-    if (error) {
-      return res.render('chat-new', { name, members, error });
+      return res.render('chat-new', { name, error: 'Give the chat a name.' });
     }
 
     const newRoom = new Room({
       RoomName: name,
-      Members: [req.session.user.id, ...members.map(m => m._id)]
+      Members: [req.session.user.id]
     });
     await newRoom.save();
-    console.log("Sala creada:", newRoom);
+    console.log('Sala creada:', newRoom);
     res.redirect('/messages/' + newRoom._id);
   } catch (error) {
     console.log('Error al guardar la sala:' + error);
-    return res.render('chat-new', { name, members, error: 'Could not create room.' });
+    return res.render('chat-new', { name, error: 'Could not create room.' });
   }
 };

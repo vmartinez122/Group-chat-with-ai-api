@@ -6,8 +6,6 @@ const router = express.Router();
 
 router.get('/', isAuth, getRooms);
 router.post('/add', isAuth, createRoom);
-router.get('/new', isAuth, (req, res) => res.render('chat-new', {name: '', members: [], error: null}));
-router.post('/new/add-user', isAuth, addUsersByMail);
-router.post('/new/remove-user', isAuth, addUsersByMail);
+router.get('/new', isAuth, (req, res) => res.render('chat-new'));
 
 export default router;
