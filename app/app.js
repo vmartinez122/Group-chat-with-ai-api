@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import os from 'node:os';
 import express from 'express';
 import sessions from 'express-session';
 import baseRouter from './routes/base.js';
@@ -6,6 +7,7 @@ import messagesRouter from './routes/messages.js';
 import roomsRouter from './routes/rooms.js';
 import groqRouter from './routes/groq.js';
 import { connectDB } from './db.js';
+import './io.js';
 
 //creamos una aplicación de tipo "express"
 const app = express();
@@ -40,7 +42,7 @@ connectDB();
 
 //Hacemos que nuestra aplciación escuche a traves del puerto 3000
 app.listen(3000, function () {
-  console.log('Example app listening on port 3000!');
+  console.log(`Server ${os.hostname()} listening on port 3000`);
 });
 
 // 404: no route matched

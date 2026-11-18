@@ -1,37 +1,37 @@
 const socket = io("http://localhost:2000");
-let chatText = document.getElementById("chatText");
-let formChat = document.getElementById("chat");
-let message = document.getElementById("message");
-let submitButton = document.getElementById("sendMsg");
+
+const chatText = document.getElementById("chatText");
+const formChat = document.getElementById("chat");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("sendMsg");
+const iaCheckbox = document.getElementById("ia");
 
 const userName = chatText.dataset.user;
 const mensajesMostrados = [];
 
 
-submitButton.addEventListener("click", (e) => {
+formChat.addEventListener("submit", (e) => {
   e.preventDefault();
   const texto = message.value;
-  if (texto === "") {
-    return;
-  }
-  socket.emit("chatMessage", { userName: userName, texto: texto,ia: document.getElementById("ia").checked}, () => {
-    formChat.submit();
-  });
+  if (texto === "") return;
+
+  const body = new URLSearchParams(new FormData(formChat));
+  
+  socket.emit("chatMessage",
+    { userName: userName, texto: texto,ia: iaCheckbox.checked },
+    async () => {
+    try {
+      message.value = ""; //Limpia la chat box
+      const res = await fetch(formChat.action, { method: "POST", body }); //Para enviar el contenido a la IA sin recargar la página
+      if (res.redirected) window.location.href = res.url; //Redirección de errores
+    } catch {
+      window.location.href = "/list?error=Error sending the message.";
+    }
+    });
 });
 
-
 socket.on("chatMessage", (data) => {
-
   let yaMostrado = false;
-  
-  if (data.ia) {
-    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 bubble-ai";
-  } else if (mine) {
-    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 text-bg-primary";
-  } else {
-    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 bg-body-secondary";
-  }
-
   for (let i = 0; i < mensajesMostrados.length; i++) {
     if (mensajesMostrados[i] === data.id) {
       yaMostrado = true;
@@ -42,70 +42,37 @@ socket.on("chatMessage", (data) => {
   }
   mensajesMostrados.push(data.id);
 
-  let parrafos = chatText.getElementsByTagName("p");
+  const parrafos = chatText.getElementsByTagName("p");
   if (parrafos.length > 0) {
     parrafos[0].remove();
   }
 
-  let mine = false;
-  if (data.userName === userName) {
-    mine = true;
-  }
-  
-  let nombres = chatText.getElementsByClassName("sender-name");
-  let ultimo = null;
-  
-  if (nombres.length > 0) {
-    ultimo = nombres[nombres.length - 1].textContent.trim();
-  }
-  let startsGroup = false;
-  if (data.userName !== ultimo) {
-    startsGroup = true;
-  }
+  const mine = data.userName === userName;
+  const nombres = chatText.getElementsByClassName("sender-name");
+  const ultimo = nombres.length > 0 ? nombres[nombres.length - 1].textContent.trim() : null;
+  const startsGroup = data.userName !== ultimo;
 
-  let fila = document.createElement("div");
-  if (startsGroup) {
-    fila.className = "row mx-0 chat-msg mt-3";
-  } else {
-    fila.className = "row mx-0 chat-msg mt-1";
-  }
+  const fila = document.createElement("div");
+  fila.className = `row mx-0 chat-msg ${startsGroup ? "mt-3" : "mt-1"}`;
 
-  let col = document.createElement("div");
-  if (mine) {
-    col.className = "col-9 offset-3 text-end";
-  } else {
-    col.className = "col-9";
-  }
+  const col = document.createElement("div");
+  col.className = `col-9 ${mine ? "offset-3 text-end" : ""}`;
 
-  let nombre = document.createElement("div");
-  if (startsGroup) {
-    nombre.className = "sender-name small text-body-secondary mb-1 px-2";
-  } else {
-    nombre.className = "sender-name small text-body-secondary mb-1 px-2 d-none";
-  }
-
+  const nombre = document.createElement("div");
+  nombre.className = `sender-name small text-body-secondary mb-1 px-2 ${startsGroup ? "" : "d-none"}`;
   nombre.textContent = data.userName;
 
-
-  let burbuja = document.createElement("span");
-  if (mine) {
-    burbuja.className = "msg d-inline-block text-start text-break rounded-4 px-3 py-2 text-bg-primary";
-  } else {
-    burbuja.className = "d-inline-block text-start text-break rounded-4 px-3 py-2 bg-body-secondary";
-  }
+  const burbuja = document.createElement("span");
+  let color = mine ? "text-bg-primary" : "bg-body-secondary";
+  color = data.ia ? "bubble-ai" : color;
+  burbuja.className = `msg d-inline-block text-start text-break rounded-4 px-3 py-2 ${color}`
   burbuja.textContent = data.texto;
 
-  let ahora = new Date();
-  let horas = ahora.getHours();
-  let minutos = ahora.getMinutes();
-  if (horas < 10) {
-    horas = "0" + horas;
-  }
-  if (minutos < 10) {
-    minutos = "0" + minutos;
-  }
+  const ahora = new Date();
+  const horas = String(ahora.getHours()).padStart(2, "0");
+  const minutos = String(ahora.getMinutes()).padStart(2, "0");
 
-  let hora = document.createElement("span");
+  const hora = document.createElement("span");
   hora.className = "msg-time d-inline-block text-secondary small";
   hora.textContent = horas + ":" + minutos;
 

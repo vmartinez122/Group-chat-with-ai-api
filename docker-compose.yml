@@ -1,4 +1,3 @@
-version: "3.8"
 services:
   app:
     image: node:22-alpine
@@ -8,12 +7,12 @@ services:
     volumes:
       - ./app:/app
       - /app/node_modules
-    ports:
-      - "3000:3000"
-      - "2000:2000"
+    expose:
+      - "3000"
+      - "2000"
     deploy:
       mode: replicated
-      replicas: 1
+      replicas: 2
     environment:
       - MONGO_URI=${MONGO_URI}
     depends_on:
@@ -30,8 +29,6 @@ services:
       - mongodb-data:/data/db
     networks:
       - abp_network
-    ports:
-      - "4523:8082"
 
   mongo-express:
     image: mongo-express
@@ -55,7 +52,8 @@ services:
     image: nginx:alpine
     container_name: balanceador
     ports:
-      - "8080:80"
+      - "8088:80"
+      - "2000:2000"
     logging:
       driver: "json-file"
       options:
