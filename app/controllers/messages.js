@@ -1,5 +1,6 @@
 import Message from '../models/messages.js';
 import { consultarGroq } from './../groq.js';
+import { io } from './../io.js'; 
 
 // Leer todos los mensajes de una sala determinada
 export const getRoomMessages = async (req, res) => {
@@ -51,11 +52,22 @@ export const createRoomMessage = async (req, res) => {
         Este es el contexto de nuestra conversación:
         ${context}
         El mensaje es el siguiente: ${req.body.messageContent}`;
-      aiMessage.Message = (await consultarGroq(prompt));
-      if (aiMessage.Messageº) return res.redirect('/list?error=Invalid response from AI.');
+
+      const respuesta = ((await consultarGroq(prompt)) ?? '').trim();
+      if (!respuesta) return res.redirect('/list?error=Invalid response from AI.');
+      
+      aiMessage.Message = respuesta;
       await aiMessage.save();
+
+      io.emit("chatMessage", {
+        id: String(aiMessage._id),
+        userName: 'AI',
+        texto: aiMessage.Message,
+        ia: true
+      });
     }
-    res.redirect('/messages/'+roomId);
+    res.end();
+    //res.redirect('/messages/'+roomId);
   } catch (error) {
     console.log('Error al enviar el mensaje:'+ error);
     res.redirect('/list?error=Error sending the message.');
