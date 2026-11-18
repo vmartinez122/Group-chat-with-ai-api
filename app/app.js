@@ -31,15 +31,6 @@ app.use(sessions({
   }
 }));
 
-//TEST de balanceo
-
-app.use((req, res, next) => {
-  console.log(`[${os.hostname()}] ${req.method} ${req.url}`);
-  next();
-});
-
-app.get('/whoami', (req, res) => res.send(os.hostname()));
-
 //Definimos el comportamiento de http://localhost/
 app.use('/', baseRouter);
 app.use('/messages', messagesRouter);
