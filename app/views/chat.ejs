@@ -50,9 +50,15 @@
         </div>
         <footer class="border-top p-3">
           <form id="chat" action="/messages/<%=room._id%>" method="POST">
-            <div class="input-group input-group-lg">
-              <label for="ia" class="align-self-center">IA</label>
-              <input class="ms-2 me-3" type="checkbox" name="ia" id="ia" value="ia">
+              <div class="d-flex align-items-center gap-2">
+              <input type="checkbox" class="btn-check" name="ia" id="ia" value="ia" autocomplete="off">
+              <label for="ia" class="btn btn-outline-dark btn-lg d-inline-flex align-items-center gap-2">
+                <svg class="ia-tick" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12.5L10 17.5L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                IA
+              </label>
+              <div class="input-group input-group-lg flex-grow-1">
               <input id="message" type="text" name="messageContent" class="form-control rounded-start-pill ps-4" placeholder="Message <%=room.RoomName%>" autocomplete="off" autofocus>
               <button id="sendMsg" type="submit" class="btn btn-dark rounded-end-pill px-4 d-inline-flex align-items-center gap-2">
                 <svg width="25" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
