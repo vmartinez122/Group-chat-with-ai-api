@@ -13,9 +13,9 @@
     <div class="row mx-0 justify-content-center">
       <main class="col-12 col-md-8 col-lg-6 col-xl-5 min-vh-100 bg-body border-start border-end p-0 d-flex flex-column">
         <header class="p-4 border-bottom d-flex align-items-start justify-content-between gap-3">
-          <div>
+          <div id="chatList" data-user-id="<%= user.id %>" >
             <h1 class="h2 fw-bold mb-1">Chats</h1>
-            <p class="text-body-secondary mb-0">
+            <p id="chatCount" class="text-body-secondary mb-0">
               <%= chats.length %> <%= chats.length === 1 ? "conversation" : "conversations" %>
             </p>
           </div>
@@ -26,22 +26,19 @@
             </form>
           </div>
         </header>
-        <% if (chats.length === 0) { %>
-        <p class="text-body-secondary p-4 mb-0">
-          No conversations yet. They will show up here when someone messages you.
-        </p>
-        <% } else { %>
-        <nav class="list-group list-group-flush" aria-label="Conversations">
-          <% for (const c of chats) { %>
+        <p id="emptyMsg" class="text-body-secondary p-4 mb-0 <%= chats.length ? 'd-none' : '' %>">
+            No conversations yet. They will show up here when someone messages you.
+          </p>
+          <nav id="chatNav" class="list-group list-group-flush <%= chats.length ? '' : 'd-none' %>">
+            <% for (const c of chats) { %>
           <a href="messages/<%= c._id %>" data-id="<%= c._id %>" class="list-group-item list-group-item-action d-flex align-items-center gap-3 p-3">
-            <svg width="56" height="56" viewBox="0 0 48 48" role="img" aria-label="<%= c.RoomName %>" class="rounded-circle flex-shrink-0 text-bg-danger %>">
+            <svg width="56" height="56" viewBox="0 0 48 48" role="img" class="rounded-circle flex-shrink-0 text-bg-danger %>">
               <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="600" fill="currentColor"><%= c.RoomName.charAt(0).toUpperCase() %></text>
             </svg>
             <span class="fs-5 fw-semibold text-truncate"><%= c.RoomName %></span>
           </a>
           <% } %>
         </nav>
-        <% } %>
         <% 
           if (error){%>
         <div class="alert alert-danger dis" role="alert" id="alert-login">
@@ -61,6 +58,6 @@
     </div>
   </div>
   <script src="http://localhost:2000/socket.io/socket.io.js"></script>
-  <script src="/js/socket-chat.js"></script>
+  <script src="/js/socket-list.js"></script>
 </body>
 </html>

@@ -1,12 +1,12 @@
 import Room from '../models/rooms.js';
-import User from '../models/rooms.js';
+import User from '../models/users.js';
 import Message from '../models/messages.js';
 import { io } from './../io.js'; 
 
 export const getRooms = async (req, res) => {
   try {
     const chats = await Room.find({ Members: req.session.user.id });
-    res.render('chat-list', {chats, error: req.query.error});
+    res.render('chat-list', {chats, user: req.session.user, error: req.query.error});
   } catch (error) {
     console.log('Error al buscar las salas: ' + error);
     res.redirect('/list?error=Could not load rooms.');
@@ -76,6 +76,8 @@ export const addMemberToRoom = async (req, res) => {
         }
         room.Members.push(user._id);
         await room.save();
+
+        io.to('user:' + user._id).emit("addedToRoom", { roomId });
         res.redirect(`/messages/${roomId}/manage`);
     } catch (error) {
         res.redirect(`/messages/${roomId}/manage?error=Something went wrong.`);
@@ -112,6 +114,8 @@ export const updateRoomName = async (req, res) => {
     }
     try {
         await Room.findByIdAndUpdate(roomId, { RoomName: newName });
+        const memberRooms = req.room.Members.map(id => 'user:' + id); //Todos los usuarios que pertenezcan a la sala
+        io.to(memberRooms).emit("updatedRoom", { roomId, name: newName});
         res.redirect(`/messages/${roomId}/manage`);
     } catch (error) {
         res.redirect(`/messages/${roomId}/manage?error=Something went wrong.`);

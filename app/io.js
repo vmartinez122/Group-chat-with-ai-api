@@ -19,9 +19,10 @@ export const io = new Server(webServer, {
 let contador = 0;
 
 io.on("connection", (socket) => {
-  const user = socket.request.session?.user;
-  if (!user) return socket.disconnect();
-  socket.join("user:" + user.id);
+  const userId = socket.handshake.auth.userId;
+  if (!userId) return socket.disconnect();
+  socket.join("user:" + userId);
+  console.log("socket connected for", userId);
 
   socket.on("chatMessage", (data, callback) => {
     contador++;
