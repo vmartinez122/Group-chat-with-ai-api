@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Group Management - <%= room.RoomName %></title>
+  <title>Manage Chat - <%= room.RoomName %></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="/css/style.css" rel="stylesheet">
 </head>
@@ -16,7 +16,7 @@
             <a href="/messages/<%= room._id %>" class="link-secondary link-underline link-underline-opacity-0">&lsaquo; Chat</a>
             <h1 class="h5 fw-semibold mb-0 text-truncate flex-grow-1"><%= room.RoomName %></h1>
             <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-toggle="collapse" data-bs-target="#editNameBox">
-              Editar
+              Change Name
             </button>
           </div>
           <div class="collapse mt-3" id="editNameBox">
@@ -27,7 +27,7 @@
           </div>
         </header>
         <div class="flex-grow-1 overflow-auto p-3">
-          <h2 class="h6 fw-semibold text-body-secondary mb-2">Añadir miembro</h2>
+          <h2 class="h6 fw-semibold text-body-secondary mb-2">Add member</h2>
           <form action="/messages/<%= room._id %>/add-member" method="POST" class="input-group mb-2">
             <input class="form-control rounded-start-pill ps-3" type="email" name="mail" placeholder="Add user by email">
             <button type="submit" class="btn border-alt rounded-end-pill px-4">Add</button>
@@ -36,7 +36,7 @@
             <div class="alert alert-danger py-2" role="alert"><%= error %></div>
           <% } %>
           <hr class="my-4">
-          <h2 class="h6 fw-semibold text-body-secondary mb-3">Miembros (<%= room.Members.length %>)</h2>
+          <h2 class="h6 fw-semibold text-body-secondary mb-3">Members (<%= room.Members.length %>)</h2>
           <ul class="list-group list-group-flush">
             <% for (const member of room.Members) { %>
               <li class="list-group-item d-flex justify-content-between align-items-center px-0">
@@ -47,9 +47,9 @@
                 <form action="/messages/<%= room._id %>/remove-member" method="POST" class="m-0">
                   <input type="hidden" name="userId" value="<%= member._id %>">
                   <% if (String(member._id) === String(user.id)) { %>
-                    <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3">Salir del grupo</button>
+                    <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3">Leave chat</button>
                   <% } else { %>
-                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">Quitar</button>
+                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">Kick</button>
                   <% } %>
                 </form>
               </li>
