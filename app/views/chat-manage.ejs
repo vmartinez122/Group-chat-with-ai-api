@@ -21,7 +21,7 @@
           </div>
           <div class="collapse mt-3" id="editNameBox">
             <form action="/messages/<%= room._id %>/update-name" method="POST" class="input-group input-group-sm">
-              <input type="text" name="roomName" class="form-control rounded-start-pill ps-3" value="<%= room.RoomName %>" required>
+              <input type="text" name="roomName" class="form-control rounded-start-pill ps-3" value="<%= room.RoomName %>">
               <button type="submit" class="btn border-alt rounded-end-pill px-3">Guardar</button>
             </form>
           </div>
@@ -29,7 +29,7 @@
         <div class="flex-grow-1 overflow-auto p-3">
           <h2 class="h6 fw-semibold text-body-secondary mb-2">Añadir miembro</h2>
           <form action="/messages/<%= room._id %>/add-member" method="POST" class="input-group mb-2">
-            <input class="form-control rounded-start-pill ps-3" type="email" name="mail" placeholder="Add user by email" required>
+            <input class="form-control rounded-start-pill ps-3" type="email" name="mail" placeholder="Add user by email">
             <button type="submit" class="btn border-alt rounded-end-pill px-4">Add</button>
           </form>
           <% if (error) { %>

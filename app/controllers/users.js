@@ -65,7 +65,6 @@ export const logout = (req, res) => {
     res.redirect('/login');
 };
 
-
 export const getProfile = async (req, res) => {
     const user = await User.findById(req.session.user.id);
     if (!user) {
@@ -107,33 +106,6 @@ export const getUserProfileById = async (req, res) => {
     }
 };
 
-export const addUsersByMail = async (req, res) => {
-    const name = String(req.body.name ?? '').trim();
-    const ids = [].concat(req.body.users ?? []); //Lista de usuarios [].concat lo convierte a Array
-    let members = [];
-    let error = null;
-
-    try {
-        members = await User.find({ _id: { $in: ids } });
-        const user = await User.findOne({email: req.body.mail});
-        if (!user) {
-            error = "User doesn't exist.";
-        } else if (String(user._id) === req.session.user.id){
-            error = "You're already in the chat.";
-        } else if (members.some(m => String(m._id) === String(user._id))){
-            error = "User already added";
-        } else {
-            console.log('Nuevo miembro: ' + user.username);
-            members.push(user);
-            console.log('Lista miembros: ' + members.map(n => n.username));
-        }
-    } catch (error) {
-        console.log('Error al buscar usuario: ' + error);
-        error = 'Something went wrong.';
-    }
-    res.render('chat-new', { name, members, error });
-};
-
 export const isAuth = (req, res, next) => {
     if (req.session?.user?.id) {
         next();
@@ -142,25 +114,25 @@ export const isAuth = (req, res, next) => {
     }
 };
 
-export const getManageGroup = async (req, res) => {
+export const getManageRoom = async (req, res) => {
     try {
-        const room = await Room.findById(req.params.roomId).populate('Members');
-        if (!room) return res.redirect('/list');
-        res.render('manageGroup', {
+        //Rooms inválidas controlado por middleware getValidRoom
+        const room = await req.room.populate('Members', 'username email');
+        return res.render('chat-manage', {
             room: room,
             user: req.session.user,
             error: req.query.error
         });
     } catch (error) {
-        res.redirect('/list');
+        res.redirect('/list/?error=Something went wrong.');
     }
 };
 
-export const addMemberToGroup = async (req, res) => {
-    const roomId = req.params.roomId;
+export const addMemberToRoom = async (req, res) => {
+    const room = req.room;
+    const roomId = String(room._id);
     try {
-        const room = await Room.findById(roomId);
-        const user = await User.findOne({ email: req.body.mail });
+        const user = await User.findOne({ email: req.body.mail.trim() });
         if (!user) {
             return res.redirect(`/messages/${roomId}/manage?error=User doesn't exist.`);
         }
@@ -175,12 +147,11 @@ export const addMemberToGroup = async (req, res) => {
     }
 };
 
-export const removeMemberFromGroup = async (req, res) => {
-    const roomId = req.params.roomId;
+export const removeMemberFromRoom = async (req, res) => {
+    const room = req.room;
+    const roomId = req.room._id;
     const userId = req.body.userId;
     try {
-        const room = await Room.findById(roomId);
-        if (!room) return res.redirect('/list');
         room.Members = room.Members.filter(id => String(id) !== String(userId));
         if (room.Members.length === 0) {
             await Message.deleteMany({ ChanelID: roomId });
@@ -197,8 +168,8 @@ export const removeMemberFromGroup = async (req, res) => {
     }
 };
 
-export const updateGroupName = async (req, res) => {
-    const roomId = req.params.roomId;
+export const updateRoomName = async (req, res) => {
+    const roomId = req.room._id;
     const newName = String(req.body.roomName ?? '').trim();
     if (!newName) {
         return res.redirect(`/messages/${roomId}/manage?error=Group name cannot be empty.`);

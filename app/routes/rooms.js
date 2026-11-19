@@ -1,5 +1,5 @@
 import express from 'express';
-import { addUsersByMail, isAuth } from "../controllers/users.js";
+import { isAuth } from "../controllers/users.js";
 import { getRooms, createRoom } from "../controllers/rooms.js";
 
 const router = express.Router();
