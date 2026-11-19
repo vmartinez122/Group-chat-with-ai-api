@@ -1,5 +1,7 @@
 import User from '../models/users.js';
+import Room from '../models/rooms.js';
 import mongoose from 'mongoose';
+import Message from '../models/messages.js';
 
 export const createUser = async (req, res) => {
     let username = req.body.name;
@@ -63,7 +65,6 @@ export const logout = (req, res) => {
     res.redirect('/login');
 };
 
-
 export const getProfile = async (req, res) => {
     const user = await User.findById(req.session.user.id);
     if (!user) {
@@ -105,37 +106,78 @@ export const getUserProfileById = async (req, res) => {
     }
 };
 
-export const addUsersByMail = async (req, res) => {
-    const name = String(req.body.name ?? '').trim();
-    const ids = [].concat(req.body.users ?? []); //Lista de usuarios [].concat lo convierte a Array
-    let members = [];
-    let error = null;
-
-    try {
-        members = await User.find({ _id: { $in: ids } });
-        const user = await User.findOne({email: req.body.mail});
-        if (!user) {
-            error = "User doesn't exist.";
-        } else if (String(user._id) === req.session.user.id){
-            error = "You're already in the chat.";
-        } else if (members.some(m => String(m._id) === String(user._id))){
-            error = "User already added";
-        } else {
-            console.log('Nuevo miembro: ' + user.username);
-            members.push(user);
-            console.log('Lista miembros: ' + members.map(n => n.username));
-        }
-    } catch (error) {
-        console.log('Error al buscar usuario: ' + error);
-        error = 'Something went wrong.';
-    }
-    res.render('chat-new', { name, members, error });
-};
-
 export const isAuth = (req, res, next) => {
     if (req.session?.user?.id) {
         next();
     } else {
         res.redirect('/login?error=Acces denied: you have to log in.');
+    }
+};
+
+export const getManageRoom = async (req, res) => {
+    try {
+        //Rooms inválidas controlado por middleware getValidRoom
+        const room = await req.room.populate('Members', 'username email');
+        return res.render('chat-manage', {
+            room: room,
+            user: req.session.user,
+            error: req.query.error
+        });
+    } catch (error) {
+        res.redirect('/list/?error=Something went wrong.');
+    }
+};
+
+export const addMemberToRoom = async (req, res) => {
+    const room = req.room;
+    const roomId = String(room._id);
+    try {
+        const user = await User.findOne({ email: req.body.mail.trim() });
+        if (!user) {
+            return res.redirect(`/messages/${roomId}/manage?error=User doesn't exist.`);
+        }
+        if (room.Members.includes(user._id)) {
+            return res.redirect(`/messages/${roomId}/manage?error=User already in the group.`);
+        }
+        room.Members.push(user._id);
+        await room.save();
+        res.redirect(`/messages/${roomId}/manage`);
+    } catch (error) {
+        res.redirect(`/messages/${roomId}/manage?error=Something went wrong.`);
+    }
+};
+
+export const removeMemberFromRoom = async (req, res) => {
+    const room = req.room;
+    const roomId = req.room._id;
+    const userId = req.body.userId;
+    try {
+        room.Members = room.Members.filter(id => String(id) !== String(userId));
+        if (room.Members.length === 0) {
+            await Message.deleteMany({ ChanelID: roomId });
+            await Room.findByIdAndDelete(roomId);
+            return res.redirect('/list');
+        }
+        await room.save();
+        if (String(userId) === String(req.session.user.id)) {
+            return res.redirect('/list');
+        }
+        res.redirect(`/messages/${roomId}/manage`);
+    } catch (error) {
+        res.redirect(`/messages/${roomId}/manage?error=Something went wrong.`);
+    }
+};
+
+export const updateRoomName = async (req, res) => {
+    const roomId = req.room._id;
+    const newName = String(req.body.roomName ?? '').trim();
+    if (!newName) {
+        return res.redirect(`/messages/${roomId}/manage?error=Group name cannot be empty.`);
+    }
+    try {
+        await Room.findByIdAndUpdate(roomId, { RoomName: newName });
+        res.redirect(`/messages/${roomId}/manage`);
+    } catch (error) {
+        res.redirect(`/messages/${roomId}/manage?error=Something went wrong.`);
     }
 };

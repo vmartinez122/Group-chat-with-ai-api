@@ -20,7 +20,9 @@
           <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="600" fill="currentColor"><%= room.RoomName.charAt(0).toUpperCase() %></text>
         </svg>
         <h1 class="h5 fw-semibold mb-0 text-truncate flex-grow-1" style="min-width: 0;"><%=room.RoomName%></h1>
-        <a href="/profile/:id" class="btn btn-outline-primary btn-sm rounded-pill px-3 flex-shrink-0">Profile</a>
+        <a href="/messages/<%= room._id %>/manage" class="btn btn-outline-primary btn-sm rounded-pill px-3 flex-shrink-0">
+          Manage Members
+      </a>
       </header>
 
         <div id="chatText" data-user="<%= user.name %>" class="flex-grow-1 overflow-auto d-flex flex-column px-3 pb-3" role="log" aria-live="polite">

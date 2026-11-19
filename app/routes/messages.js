@@ -1,17 +1,20 @@
 import express from 'express';
 import { getRoomMessages, createRoomMessage } from '../controllers/messages.js';
-import { getRoom } from '../controllers/rooms.js';
-import { isAuth } from '../controllers/users.js';
+import { getValidRoom } from '../controllers/rooms.js';
+import { isAuth, getManageRoom, addMemberToRoom, removeMemberFromRoom, updateRoomName } from '../controllers/users.js';
 
 const router = express.Router();
 
+router.get('/:roomId/manage', isAuth, getValidRoom, getManageRoom);
+router.post('/:roomId/add-member', isAuth, getValidRoom, addMemberToRoom);
+router.post('/:roomId/remove-member', isAuth, getValidRoom, removeMemberFromRoom);
+router.post('/:roomId/update-name', isAuth, getValidRoom, updateRoomName);
+
 // GET /messages/:roomId -> Obtener mensajes de la sala
-router.get('/:roomId', isAuth, async function(req, res) {
+router.get('/:roomId', isAuth, getValidRoom, async function(req, res) {
     try {
         const messages = await getRoomMessages(req, res);
-        const room = await getRoom(req, res);
-        if (!room) return res.redirect('/list?error=room doesn\'t exist.');
-        res.render('chat', {messages, room, user: req.session.user});
+        res.render('chat', {messages, room: req.room, user: req.session.user});
     } catch (error) {
         res.redirect('/list?error=Something went wrong.');
     }
