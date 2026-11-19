@@ -1,12 +1,12 @@
 import 'dotenv/config';
 import os from 'node:os';
 import express from 'express';
-import sessions from 'express-session';
 import baseRouter from './routes/base.js';
 import messagesRouter from './routes/messages.js';
 import roomsRouter from './routes/rooms.js';
 import groqRouter from './routes/groq.js';
 import { connectDB } from './db.js';
+import { sessionMiddleware } from './session.js';
 import './io.js';
 
 //creamos una aplicación de tipo "express"
@@ -21,15 +21,9 @@ app.use(express.json());
 app.use(express.static('public'));
 
 app.set("view engine", "ejs");
-app.use(sessions({
-  secret: "thisismysecrctekeyfhrgfgrfrty84fwir767",
-  saveUninitialized: false,
-  resave: false,
-  cookie: { 
-    maxAge: 1000 * 60 * 60 * 24,
-    secure: false 
-  }
-}));
+
+app.use(sessionMiddleware);
+
 
 //Definimos el comportamiento de http://localhost/
 app.use('/', baseRouter);
