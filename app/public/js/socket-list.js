@@ -1,6 +1,5 @@
-const socket = io("http://localhost:2000");
+const socket = io("http://localhost:2000/socket.io/socket.io.js");
 
 socket.on("removedFromRoom", ({ roomId }) => {
-  console.log('removed from room');
   document.querySelector(`[data-id="${roomId}"]`).remove();
 });

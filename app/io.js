@@ -1,6 +1,5 @@
 //io.js
 const socketPort = 2000;
-import { sessionMiddleware } from './session.js';
 import { Server } from 'socket.io';
 import { createServer } from 'node:http';
 
@@ -17,14 +16,11 @@ export const io = new Server(webServer, {
   },
 });
 
-io.engine.use(sessionMiddleware);
-
 let contador = 0;
+
 io.on("connection", (socket) => {
-  console.log("session:", socket.request.session);
   const user = socket.request.session?.user;
   if (!user) return socket.disconnect();
-  console.log('connection successful:', user);
   socket.join("user:" + user.id);
 
   socket.on("chatMessage", (data, callback) => {

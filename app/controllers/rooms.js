@@ -1,5 +1,5 @@
 import Room from '../models/rooms.js';
-import User from '../models/users.js';
+import User from '../models/rooms.js';
 import Message from '../models/messages.js';
 import { io } from './../io.js'; 
 
@@ -87,7 +87,8 @@ export const removeMemberFromRoom = async (req, res) => {
     const roomId = req.room._id;
     const userId = req.body.userId;
     try {
-        if (!room.Members.some(id => String(id) === String(userId))) {
+        room.Members = room.Members.filter(id => String(id) !== String(userId));
+        if (room.Members.length === 0) {
             await Message.deleteMany({ ChanelID: roomId });
             await Room.findByIdAndDelete(roomId);
             return res.redirect('/list');
