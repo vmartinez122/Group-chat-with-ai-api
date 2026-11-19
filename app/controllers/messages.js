@@ -36,7 +36,7 @@ export const createRoomMessage = async (req, res) => {
       });
            
       const messageHistory = await Message.find({ ChanelID: roomId })
-      .select('Message Type')
+      .select('Message Type User')
       .sort({ Timestamp: -1 })
       .limit(10)            // Solo los 10 últimos mensajes
       .populate('User', 'username')

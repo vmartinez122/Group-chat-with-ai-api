@@ -11,7 +11,7 @@ console.log('Petición a /groq:', req.body.pregunta);
     res.json({ respuesta });
   } catch (error) {
     console.error('Error al consultar Groq:', error);
-    res.status(500).json({ error: 'No se pudo consultar Groq' });
+    res.status(500).json({ error: 'Could not consult Groq' });
   }
 });
 
