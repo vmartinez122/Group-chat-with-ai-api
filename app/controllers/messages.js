@@ -1,6 +1,6 @@
 import Message from '../models/messages.js';
 import { consultarGroq } from './../groq.js';
-import { io } from './../io.js'; 
+import { io } from './../io.js';
 
 // Leer todos los mensajes de una sala determinada
 export const getRoomMessages = async (req, res) => {

@@ -1,4 +1,7 @@
 import Room from '../models/rooms.js';
+import User from '../models/rooms.js';
+import Message from '../models/messages.js';
+import { io } from './../io.js'; 
 
 export const getRooms = async (req, res) => {
   try {
@@ -45,7 +48,6 @@ export const getValidRoom = async (req, res, next) => {
     return res.redirect('/list?error=Something went wrong.');
   }
 };
-
 
 export const getManageRoom = async (req, res) => {
     try {
@@ -95,7 +97,7 @@ export const removeMemberFromRoom = async (req, res) => {
         if (String(userId) === String(req.session.user.id)) {
             return res.redirect('/list');
         }
-        
+        io.to('user:' + userId).emit("removedFromRoom", { roomId });
         res.redirect(`/messages/${roomId}/manage`);
     } catch (error) {
         res.redirect(`/messages/${roomId}/manage?error=Something went wrong.`);

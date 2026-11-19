@@ -19,7 +19,9 @@ export const io = new Server(webServer, {
 let contador = 0;
 
 io.on("connection", (socket) => {
-  console.log("Nuevo cliente conectado");
+  const user = socket.request.session?.user;
+  if (!user) return socket.disconnect();
+  socket.join("user:" + user.id);
 
   socket.on("chatMessage", (data, callback) => {
     contador++;

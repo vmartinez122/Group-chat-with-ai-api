@@ -25,7 +25,7 @@
       </a>
       </header>
 
-        <div id="chatText" data-user="<%= user.name %>" class="flex-grow-1 overflow-auto d-flex flex-column px-3 pb-3" role="log" aria-live="polite">
+        <div id="chatText" data-room-id="<%= room._id %>" data-user="<%= user.name %>" class="flex-grow-1 overflow-auto d-flex flex-column px-3 pb-3" role="log" aria-live="polite">
           <% if (messages.length === 0) { %>
           <p class="text-body-secondary text-center my-auto">No messages yet.</p>
           <% } %>

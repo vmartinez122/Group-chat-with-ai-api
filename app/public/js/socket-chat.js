@@ -30,6 +30,12 @@ formChat.addEventListener("submit", (e) => {
     });
 });
 
+socket.on("removedFromRoom", ({ roomId }) => {
+  if (chatText.dataset.roomId === currentRoomId){
+    window.location.href = "/list?error=You were removed from the chat.";
+  }
+});
+
 socket.on("chatMessage", (data) => {
   let yaMostrado = false;
   for (let i = 0; i < mensajesMostrados.length; i++) {
