@@ -12,13 +12,16 @@ services:
       - "2000"
     deploy:
       mode: replicated
-      replicas: 1
+      replicas: 2
     environment:
       - MONGO_URI=${MONGO_URI}
+      - REDIS_URL=${REDIS_URL}
     depends_on:
       - mongodb
+      - redis
     networks:
       - abp_network
+    env_file: .env
 
   mongodb:
     image: mongo
@@ -65,6 +68,11 @@ services:
       - abp_network
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf
+  
+  redis:
+    image: redis:7
+    networks:
+      - abp_network
 
 networks:
   abp_network:

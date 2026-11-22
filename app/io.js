@@ -2,6 +2,9 @@
 const socketPort = 2000;
 import { Server } from 'socket.io';
 import { createServer } from 'node:http';
+import { createAdapter } from '@socket.io/redis-adapter';
+import { createClient } from 'redis';
+import { randomUUID } from 'node:crypto';
 
 const webServer = createServer();
 
@@ -16,8 +19,6 @@ export const io = new Server(webServer, {
   },
 });
 
-let contador = 0;
-
 io.on("connection", (socket) => {
   const userId = socket.handshake.auth.userId;
   if (!userId) return socket.disconnect();
@@ -25,13 +26,17 @@ io.on("connection", (socket) => {
   console.log("socket connected for", userId);
 
   socket.on("chatMessage", (data, callback) => {
-    contador++;
 
     io.emit("chatMessage", {
-      id: contador,
+      id: randomUUID(), // identificador único entre réplicas
       userName: data.userName,
       texto: data.texto,
     });
     callback();   // avisamos al cliente de que ya lo hemos repartido
   });
 });
+
+const pub = createClient({ url: process.env.REDIS_URL });
+const sub = pub.duplicate();
+await Promise.all([pub.connect(), sub.connect()]);
+io.adapter(createAdapter(pub, sub));
