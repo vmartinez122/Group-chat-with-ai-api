@@ -15,7 +15,7 @@
           <div class="d-flex align-items-center gap-3">
             <a href="/messages/<%= room._id %>" class="link-secondary link-underline link-underline-opacity-0">&lsaquo; Chat</a>
             <h1 class="h5 fw-semibold mb-0 text-truncate flex-grow-1"><%= room.RoomName %></h1>
-            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-toggle="collapse" data-bs-target="#editNameBox">
+            <button type="button" class="border-slim btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-toggle="collapse" data-bs-target="#editNameBox">
               Change Name
             </button>
           </div>
@@ -47,9 +47,9 @@
                 <form action="/messages/<%= room._id %>/remove-member" method="POST" class="m-0">
                   <input type="hidden" name="userId" value="<%= member._id %>">
                   <% if (String(member._id) === String(user.id)) { %>
-                    <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3">Leave chat</button>
+                    <button type="submit" class="border-slim btn btn-danger btn-sm rounded-pill px-3">Leave chat</button>
                   <% } else { %>
-                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">Kick</button>
+                    <button type="submit" class="border-slim btn btn-outline-danger btn-sm rounded-pill px-3">Kick</button>
                   <% } %>
                 </form>
               </li>

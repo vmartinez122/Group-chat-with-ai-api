@@ -41,12 +41,16 @@ a {
 .border-alt {
   background: #f9521f;
   color: white;
-  border: 2px solid #333;
+  border: 0.15rem solid #333;
 }
 
 .border-alt:hover {
   background: #e44315;
   color: white;
+}
+
+.border-slim {
+  border: 0.05rem solid #333;
 }
 
 .form-control {
@@ -68,7 +72,21 @@ a {
   --bs-bg-body-secondary: var(--orange);
 }
 
+.form-control:focus {
+  background-color: var(--peach-light);
+  box-shadow: 0 0 0 .25rem rgba(245, 81, 30, .25);
+}
+
+.list-group-item-action {
+  --bs-list-group-action-hover-bg: var(--peach-light);
+  --bs-list-group-action-active-bg: var(--peach);
+}
+
 .bubble-ai {
   background-color: #0d6efd;
   color: white;
+}
+
+.btn-check:not(:checked) + label .ia-tick {
+  display: none;
 }

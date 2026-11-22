@@ -36,6 +36,7 @@ io.on("connection", (socket) => {
   });
 });
 
+//Conexión a servidor redis
 const pub = createClient({ url: process.env.REDIS_URL });
 const sub = pub.duplicate();
 await Promise.all([pub.connect(), sub.connect()]);
