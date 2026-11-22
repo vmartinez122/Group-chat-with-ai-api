@@ -23,9 +23,6 @@ export const createUser = async (req, res) => {
 };
 
 export const logUser = async (req, res) => {
-    if (req.session.banTime && req.session.banTime >= Date.now()){
-        return res.redirect('/login?error=Too many attempts');
-    }
     if (req.session.attempt === undefined) req.session.attempt = 5;
     try {
         const search = await User.findOne({ email: req.body.email, password: req.body.password });
@@ -55,6 +52,17 @@ export const logUser = async (req, res) => {
         console.log(error);
         return res.redirect('/login?error=Something went wrong.');
     }
+};
+
+export const checkBan = (req, res, next) => {
+  const banned = req.session.banTime && req.session.banTime > Date.now();
+  if (!banned) return next();
+
+  const msg = 'Too many attempts. Try again later.';
+
+  if (req.query.error === msg) return next();
+
+  res.redirect('/login?error=' + msg);
 };
 
 export const logout = (req, res) => {
