@@ -27,7 +27,7 @@
           </div>
         </header>
         <p id="emptyMsg" class="text-body-secondary p-4 mb-0 <%= chats.length ? 'd-none' : '' %>">
-            No conversations yet. They will show up here when someone messages you.
+            No active chats yet. Create a new one to start.
           </p>
           <nav id="chatNav" class="list-group list-group-flush <%= chats.length ? '' : 'd-none' %>">
             <% for (const c of chats) { %>

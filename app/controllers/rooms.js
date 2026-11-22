@@ -52,7 +52,7 @@ export const getValidRoom = async (req, res, next) => {
 export const getManageRoom = async (req, res) => {
     try {
         //Rooms inválidas controlado por middleware getValidRoom
-        const room = await req.room.populate('Members', 'username email');
+        const room = await req.room.populate('Members', 'username email status');
         return res.render('chat-manage', {
             room: room,
             user: req.session.user,

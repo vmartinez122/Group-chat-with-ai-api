@@ -21,7 +21,7 @@
         </svg>
         <h1 id="roomName" class="h5 fw-semibold mb-0 text-truncate flex-grow-1" style="min-width: 0;"><%=room.RoomName%></h1>
         <a href="/messages/<%= room._id %>/manage" class="border-slim btn btn-outline-primary btn-sm rounded-pill px-3 flex-shrink-0">
-          Manage Members
+          Manage Chat
       </a>
       </header>
         <div id="chatText" data-room-id="<%= room._id %>" data-user-id="<%= user.id %>" data-user="<%= user.name %>" class="flex-grow-1 overflow-auto d-flex flex-column px-3 pb-3" role="log">
