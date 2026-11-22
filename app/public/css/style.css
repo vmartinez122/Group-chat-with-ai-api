@@ -16,8 +16,8 @@
 
 body {
   background-color: var(--peach);
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
-  /*bs colors*/
+  font: "Lucida Grande", Helvetica, Arial, sans-serif;
+  font-size: 14px;
 }
 
 a {
