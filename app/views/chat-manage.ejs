@@ -42,7 +42,6 @@
               <li class="list-group-item d-flex justify-content-between align-items-center px-0">
                 <div>
                   <strong><%= member.username %></strong>
-                  <%console.log(member)%>
                   <small class="text-body-secondary d-block"><%= member.status %></small>
                 </div>
                 <form action="/messages/<%= room._id %>/remove-member" method="POST" class="m-0">
