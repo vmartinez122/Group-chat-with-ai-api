@@ -1,6 +1,6 @@
 import Message from '../models/messages.js';
 import { consultarGroq } from './../groq.js';
-import { io } from './../io.js'; 
+import { io } from './../io.js';
 
 // Leer todos los mensajes de una sala determinada
 export const getRoomMessages = async (req, res) => {
@@ -16,7 +16,7 @@ export const getRoomMessages = async (req, res) => {
 // Escribir un mensaje en una sala determinada
 export const createRoomMessage = async (req, res) => {
   try {
-    const { roomId } = req.params;
+    const roomId = req.room._id;
     if (!req.body.messageContent.trim()){
       return res.redirect('/messages/'+roomId)
     }
@@ -51,7 +51,7 @@ export const createRoomMessage = async (req, res) => {
       const prompt = `Responde en español (si no se indica lo contrario) al siguiente mensaje.
         Este es el contexto de nuestra conversación:
         ${context}
-        El mensaje es el siguiente: ${req.body.messageContent}`;
+        Responde a este mensaje: ${req.body.messageContent}`;
 
       const respuesta = ((await consultarGroq(prompt)) ?? '').trim();
       if (!respuesta) return res.redirect('/list?error=Invalid response from AI.');
@@ -59,8 +59,10 @@ export const createRoomMessage = async (req, res) => {
       aiMessage.Message = respuesta;
       await aiMessage.save();
 
-      io.emit("chatMessage", {
+      const memberRooms = req.room.Members.map(id => 'user:' + id);
+      io.to(memberRooms).emit("chatMessage", {
         id: String(aiMessage._id),
+        roomId: String(roomId),
         userName: 'AI',
         texto: aiMessage.Message,
         ia: true

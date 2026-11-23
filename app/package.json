@@ -17,7 +17,9 @@
     "groq-sdk": "^1.6.0",
     "mongoose": "^8.24.5",
     "socket.io": "^4.8.4",
-    "socket.io-client": "^4.8.4"
+    "socket.io-client": "^4.8.4",
+    "@socket.io/redis-adapter": "^8.x.x",
+    "redis": "^4.x.x"
   },
   "devDependencies": {
     "nodemon": "^2.0.7"
