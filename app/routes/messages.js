@@ -21,5 +21,5 @@ router.get('/:roomId', isAuth, getValidRoom, async function(req, res) {
 });
 
 // POST /messages/:roomId -> Guardar un nuevo mensaje en la sala
-router.post('/:roomId', isAuth, createRoomMessage);
+router.post('/:roomId', isAuth, getValidRoom, createRoomMessage);
 export default router;

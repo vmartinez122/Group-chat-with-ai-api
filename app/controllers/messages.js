@@ -16,7 +16,7 @@ export const getRoomMessages = async (req, res) => {
 // Escribir un mensaje en una sala determinada
 export const createRoomMessage = async (req, res) => {
   try {
-    const { roomId } = req.params;
+    const roomId = req.room._id;
     if (!req.body.messageContent.trim()){
       return res.redirect('/messages/'+roomId)
     }
@@ -59,8 +59,10 @@ export const createRoomMessage = async (req, res) => {
       aiMessage.Message = respuesta;
       await aiMessage.save();
 
-      io.emit("chatMessage", {
+      const memberRooms = req.room.Members.map(id => 'user:' + id);
+      io.to(memberRooms).emit("chatMessage", {
         id: String(aiMessage._id),
+        roomId: String(roomId),
         userName: 'AI',
         texto: aiMessage.Message,
         ia: true

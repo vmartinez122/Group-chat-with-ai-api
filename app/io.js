@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { createAdapter } from '@socket.io/redis-adapter';
 import { createClient } from 'redis';
 import { randomUUID } from 'node:crypto';
+import Room from './models/rooms.js';
 
 const webServer = createServer();
 
@@ -25,14 +26,21 @@ io.on("connection", (socket) => {
   socket.join("user:" + userId);
   console.log("socket connected for", userId);
 
-  socket.on("chatMessage", (data, callback) => {
-
-    io.emit("chatMessage", {
-      id: randomUUID(), // identificador único entre réplicas
-      userName: data.userName,
-      texto: data.texto,
-    });
-    callback();   // avisamos al cliente de que ya lo hemos repartido
+socket.on("chatMessage", async (data, callback) => {
+  try {
+    const room = await Room.findOne({ _id: data.roomId, Members: userId }).select('Members');
+    if (room) {
+      io.to(room.Members.map(id => 'user:' + id)).emit("chatMessage", {
+        id: randomUUID(), // identificador único entre réplicas
+        roomId: String(room._id),
+        userName: data.userName,
+        texto: data.texto,
+      });
+    }
+  } catch (error) {
+    console.log('Error en chatMessage:', error.message);
+  }
+  callback();   // avisamos al cliente de que ya lo hemos repartido
   });
 });
 
