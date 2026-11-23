@@ -1,6 +1,6 @@
 import Message from '../models/messages.js';
 import { consultarGroq } from './../groq.js';
-import { io } from './../io.js'; 
+import { io } from './../io.js';
 
 // Leer todos los mensajes de una sala determinada
 export const getRoomMessages = async (req, res) => {
@@ -51,7 +51,7 @@ export const createRoomMessage = async (req, res) => {
       const prompt = `Responde en español (si no se indica lo contrario) al siguiente mensaje.
         Este es el contexto de nuestra conversación:
         ${context}
-        El mensaje es el siguiente: ${req.body.messageContent}`;
+        Responde a este mensaje: ${req.body.messageContent}`;
 
       const respuesta = ((await consultarGroq(prompt)) ?? '').trim();
       if (!respuesta) return res.redirect('/list?error=Invalid response from AI.');

@@ -1,7 +1,7 @@
 import express from 'express';
 import { getRoomMessages, createRoomMessage } from '../controllers/messages.js';
-import { getValidRoom } from '../controllers/rooms.js';
-import { isAuth, getManageRoom, addMemberToRoom, removeMemberFromRoom, updateRoomName } from '../controllers/users.js';
+import { getValidRoom, getManageRoom, addMemberToRoom, removeMemberFromRoom, updateRoomName } from '../controllers/rooms.js';
+import { isAuth } from '../controllers/users.js';
 
 const router = express.Router();
 

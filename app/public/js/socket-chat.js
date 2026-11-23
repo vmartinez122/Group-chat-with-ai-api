@@ -1,5 +1,3 @@
-const socket = io("http://localhost:2000");
-
 const chatText = document.getElementById("chatText");
 const formChat = document.getElementById("chat");
 const message = document.getElementById("message");
@@ -9,6 +7,9 @@ const iaCheckbox = document.getElementById("ia");
 const userName = chatText.dataset.user;
 const mensajesMostrados = [];
 
+const socket = io("http://localhost:2000", {
+  auth: { userId: chatText.dataset.userId }
+});
 
 formChat.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -28,6 +29,17 @@ formChat.addEventListener("submit", (e) => {
       window.location.href = "/list?error=Error sending the message.";
     }
     });
+});
+
+socket.on("removedFromRoom", ({ roomId }) => {
+  if (chatText.dataset.roomId === roomId){
+    window.location.href = "/list?error=You were removed from the chat.";
+  }
+});
+
+socket.on("updatedRoom", ({ name }) => {
+  document.getElementById("roomName").textContent = name;
+  document.getElementById("svgText").textContent = name.charAt(0).toUpperCase();
 });
 
 socket.on("chatMessage", (data) => {
