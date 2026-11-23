@@ -1,5 +1,5 @@
 import express from 'express';
-import { createUser, logUser, logout, getProfile, getEditProfile, updateProfile, getUserProfileById, isAuth } from "../controllers/users.js";
+import { createUser, logUser, checkBan, logout, getProfile, getEditProfile, updateProfile, getUserProfileById, isAuth } from "../controllers/users.js";
 
 import os from 'os';
 import mongoose from 'mongoose';
@@ -12,11 +12,11 @@ router.get('/', function (req, res) {
   res.render('index');
 });
 
-router.get('/login?:error',function(req,res){
+router.get('/login?:error', checkBan, function(req,res){
   res.render('login', {error: req.query.error});
 });
 
-router.post('/auth/login', logUser);
+router.post('/auth/login', checkBan, logUser);
 
 router.get('/register', function(req, res){
   res.render('register', {error: req.query.error});
