@@ -19,7 +19,7 @@ formChat.addEventListener("submit", (e) => {
   const body = new URLSearchParams(new FormData(formChat));
   
   socket.emit("chatMessage",
-    { userName: userName, texto: texto,ia: iaCheckbox.checked },
+    { userName, texto, roomId: chatText.dataset.roomId },
     async () => {
     try {
       message.value = ""; //Limpia la chat box
@@ -43,6 +43,7 @@ socket.on("updatedRoom", ({ name }) => {
 });
 
 socket.on("chatMessage", (data) => {
+  if (data.roomId !== chatText.dataset.roomId) return;
   let yaMostrado = false;
   for (let i = 0; i < mensajesMostrados.length; i++) {
     if (mensajesMostrados[i] === data.id) {
